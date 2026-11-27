@@ -1,0 +1,225 @@
+import type {
+  Application,
+  ApplicationStatus,
+  Round,
+  RoundOutcome,
+  RoundType,
+} from "@/lib/types";
+
+export const ROUND_RANK: Record<RoundType, number | null> = {
+  shortlisting: 1,
+  online_assessment: 2,
+  screening_call: 2,
+  technical_interview: 3,
+  group_discussion: 4,
+  managerial_interview: 4,
+  hr_interview: 4,
+  other: null,
+};
+
+export const INTERVIEW_ROUND_TYPES: RoundType[] = [
+  "screening_call",
+  "technical_interview",
+  "managerial_interview",
+  "hr_interview",
+];
+
+export const ROUND_TYPES: RoundType[] = [
+  "online_assessment",
+  "screening_call",
+  "technical_interview",
+  "hr_interview",
+  "group_discussion",
+  "managerial_interview",
+  "other",
+];
+
+export const ROUND_TYPE_LABELS: Record<RoundType, string> = {
+  shortlisting: "Shortlisting",
+  online_assessment: "Online assessment",
+  screening_call: "Screening call",
+  technical_interview: "Technical interview",
+  hr_interview: "HR interview",
+  group_discussion: "Group discussion",
+  managerial_interview: "Managerial interview",
+  other: "Other",
+};
+
+export const ROUND_TYPE_SHORT: Record<RoundType, string> = {
+  shortlisting: "Shortlist",
+  online_assessment: "OA",
+  screening_call: "Screening",
+  technical_interview: "Technical",
+  hr_interview: "HR",
+  group_discussion: "GD",
+  managerial_interview: "Managerial",
+  other: "Other",
+};
+
+export const STATUS_LABELS: Record<ApplicationStatus, string> = {
+  active: "In progress",
+  offer: "Offer received",
+  offer_accepted: "Offer accepted",
+  offer_declined: "Offer declined",
+  rejected: "Rejected",
+  withdrawn: "Withdrawn",
+  no_response: "No response",
+  not_shortlisted: "Not shortlisted",
+};
+
+export const STAGE_LABELS = [
+  "Applied",
+  "Shortlisted",
+  "OA",
+  "Technical",
+  "Final",
+  "Offer",
+] as const;
+
+export const REACHED_OUTCOMES: RoundOutcome[] = ["pending", "passed", "failed"];
+
+export function isReached(round: Pick<Round, "outcome">) {
+  return REACHED_OUTCOMES.includes(round.outcome);
+}
+
+export function isOffered(status: ApplicationStatus) {
+  return status === "offer" || status === "offer_accepted" || status === "offer_declined";
+}
+
+export function isNotOffered(status: ApplicationStatus) {
+  return status === "rejected" || status === "no_response" || status === "not_shortlisted";
+}
+
+export function isTerminalStatus(status: ApplicationStatus) {
+  return status !== "active";
+}
+
+export function hasReachedInterview(rounds: Round[]) {
+  return rounds.some(
+    (round) => isReached(round) && INTERVIEW_ROUND_TYPES.includes(round.type),
+  );
+}
+
+export function hasReachedNextRounds(
+  application: Pick<Application, "category">,
+  rounds: Round[],
+) {
+  const reached = rounds.filter(isReached);
+  if (application.category === "on_campus") {
+    const shortlistPassed = reached.some(
+      (round) => round.type === "shortlisting" && round.outcome === "passed",
+    );
+    const laterRound = reached.some((round) => round.type !== "shortlisting");
+    return shortlistPassed || laterRound;
+  }
+  return reached.length > 0;
+}
+
+export function applicationStage(
+  application: Pick<Application, "category" | "status">,
+  rounds: Round[],
+) {
+  if (application.status === "not_shortlisted") return 0;
+
+  let stage = 0;
+  const shortlistPassed = rounds.some(
+    (round) => round.type === "shortlisting" && round.outcome === "passed",
+  );
+  if (application.category === "on_campus" && shortlistPassed) {
+    stage = 1;
+  }
+
+  for (const round of rounds) {
+    if (!isReached(round)) continue;
+    if (round.type === "shortlisting") continue;
+    const rank = ROUND_RANK[round.type];
+    if (rank !== null) stage = Math.max(stage, rank);
+  }
+
+  if (isOffered(application.status)) stage = 5;
+  return stage;
+}
+
+export function stageLabel(stage: number) {
+  return STAGE_LABELS[Math.max(0, Math.min(5, stage))];
+}
+
+export function canAddRounds(
+  application: Pick<Application, "category" | "status">,
+  rounds: Round[] = [],
+) {
+  if (application.status !== "active") {
+    return { ok: false, reason: "Reopen this application to add another round." };
+  }
+  if (
+    application.category === "on_campus" &&
+    !rounds.some((round) => round.type === "shortlisting" && round.outcome === "passed")
+  ) {
+    return { ok: false, reason: "Pass the shortlist before adding rounds." };
+  }
+  return { ok: true };
+}
+
+export function canChangeShortlist(
+  application: Pick<Application, "category" | "status">,
+  rounds: Round[],
+  next: "pending" | "passed" | "failed",
+) {
+  if (application.category !== "on_campus") {
+    return { ok: false, reason: "Shortlisting only applies to on-campus applications." };
+  }
+  if (application.status !== "active" && application.status !== "not_shortlisted") {
+    return { ok: false, reason: "Reopen this application before changing the shortlist." };
+  }
+
+  const shortlist = rounds.find((round) => round.type === "shortlisting");
+  if (!shortlist) {
+    return { ok: false, reason: "The shortlisting round is missing." };
+  }
+
+  const laterRounds = rounds.filter(
+    (round) => round.type !== "shortlisting" && round.sequence > shortlist.sequence,
+  );
+
+  if (shortlist.outcome === "passed" && next !== "passed" && laterRounds.length > 0) {
+    return {
+      ok: false,
+      reason: "Remove the later rounds before marking this as not shortlisted.",
+    };
+  }
+
+  return { ok: true };
+}
+
+const LABEL_PREFIX: Record<RoundType, string> = {
+  shortlisting: "Shortlisting",
+  online_assessment: "OA",
+  screening_call: "Screening",
+  technical_interview: "Technical",
+  hr_interview: "HR",
+  group_discussion: "GD",
+  managerial_interview: "Managerial",
+  other: "Other",
+};
+
+export function roundPrefix(type: RoundType) {
+  return LABEL_PREFIX[type];
+}
+
+export function nextRoundLabels(type: RoundType, existing: Round[], count: number) {
+  const prefix = LABEL_PREFIX[type];
+  const used = existing
+    .filter((round) => round.type === type)
+    .map((round) => {
+      const match = round.label.match(new RegExp(`^${prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+(\\d+)$`, "i"));
+      return match ? Number(match[1]) : null;
+    })
+    .filter((value): value is number => value !== null);
+
+  const start = used.length > 0 ? Math.max(...used) + 1 : 1;
+  return Array.from({ length: count }, (_, index) => `${prefix} ${start + index}`);
+}
+
+export function sortRounds(rounds: Round[]) {
+  return [...rounds].sort((a, b) => a.sequence - b.sequence);
+}
