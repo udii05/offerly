@@ -63,12 +63,12 @@ export default function LoginPage() {
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden p-4 sm:p-6">
       <div className="page-grain" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_-10%,rgba(47,107,255,0.13),transparent_65%),radial-gradient(45%_45%_at_100%_100%,rgba(91,108,255,0.1),transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_-10%,rgba(47,107,255,0.13),transparent_65%),radial-gradient(45%_45%_at_100%_100%,rgba(91,108,255,0.1),transparent_60%)] dark:bg-[radial-gradient(60%_60%_at_50%_-10%,rgba(255,255,255,0.07),transparent_65%),radial-gradient(45%_45%_at_100%_100%,rgba(255,255,255,0.04),transparent_60%)]" />
       <div className="absolute right-4 top-4 z-20 sm:right-6 sm:top-6">
         <ThemeToggle />
       </div>
       <div className="animate-rise relative grid w-full max-w-[1080px] overflow-hidden rounded-[26px] border border-line bg-surface shadow-float md:grid-cols-[1.04fr_0.96fr]">
-        <section className="relative hidden min-h-[640px] flex-col justify-between overflow-hidden bg-[#0b1626] p-10 text-white md:flex">
+        <section className="relative hidden min-h-[640px] flex-col justify-between overflow-hidden bg-[#0b1626] p-10 text-white dark:bg-[#0a0a0a] md:flex">
           <div className="login-grid absolute inset-0 opacity-60" />
           <div className="tinted-emerald absolute inset-0 opacity-50" />
           <div className="relative z-10">
@@ -77,7 +77,13 @@ export default function LoginPage() {
             </Link>
             <div className="mt-24 max-w-sm">
               <div className="flex items-center gap-2.5">
-                <span className="h-[7px] w-[7px] rounded-full bg-[#7fa6ff] shadow-[0_0_0_4px_rgba(127,166,255,0.14)]" />
+                <span
+                  className="h-[7px] w-[7px] rounded-full"
+                  style={{
+                    background: "var(--panel-accent)",
+                    boxShadow: "0 0 0 4px var(--panel-accent-soft)",
+                  }}
+                />
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
                   Private placement workspace
                 </span>
@@ -85,7 +91,7 @@ export default function LoginPage() {
               <h1 className="mt-5 text-[52px] leading-[0.95] tracking-[-0.045em] text-white">
                 Every round.
                 <br />
-                <span className="serif-em text-[#9fbcff]">One clear view.</span>
+                <span className="serif-em text-[var(--panel-accent)]">One clear view.</span>
               </h1>
               <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/55">
                 Keep every application, shortlist, interview, and offer in one
@@ -104,11 +110,11 @@ export default function LoginPage() {
                       style={{
                         background:
                           index === 0
-                            ? "#7fa6ff"
+                            ? "var(--panel-accent)"
                             : index === 1
-                              ? "#a4afff"
+                              ? "var(--panel-accent-2)"
                               : index === 2
-                                ? "#58c8f7"
+                                ? "var(--panel-accent-3)"
                                 : "#f5f9ff",
                         opacity: 1 - index * 0.12,
                       }}

@@ -21,7 +21,7 @@ export function CompanyLogo({
     return (
       <span
         className={cn(
-          "inline-flex shrink-0 items-center justify-center rounded-xl border border-line font-semibold",
+          "inline-flex shrink-0 items-center justify-center rounded-xl border border-line font-semibold dark:bg-white/10 dark:text-white",
           monogramPalette(company.name),
           className,
         )}

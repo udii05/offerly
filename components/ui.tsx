@@ -22,7 +22,7 @@ type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary:
-    "bg-blue text-white border border-blue hover:bg-blue-2 hover:-translate-y-0.5",
+    "bg-blue text-white border border-blue hover:bg-blue-2 hover:-translate-y-0.5 dark:bg-white dark:text-black dark:border-white dark:hover:bg-[#e5e5e5]",
   dark: "bg-ink text-bg border border-ink hover:opacity-90 hover:-translate-y-0.5",
   secondary:
     "bg-surface text-ink border border-line hover:bg-surface-2 hover:-translate-y-0.5",

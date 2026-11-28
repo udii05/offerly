@@ -142,7 +142,7 @@ function CtaLink({
     <Link
       href={href}
       className={cn(
-        "inline-flex h-11 items-center justify-center gap-2 rounded-full bg-blue px-5 text-sm font-semibold text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-blue-2",
+        "inline-flex h-11 items-center justify-center gap-2 rounded-full bg-blue px-5 text-sm font-semibold text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-blue-2 dark:bg-white dark:text-black dark:hover:bg-[#e5e5e5]",
         className,
       )}
     >
@@ -155,7 +155,7 @@ function SeasonCanvas() {
   return (
     <div className="mx-auto mt-14 max-w-[1120px]">
       <div className="overflow-hidden rounded-[22px] border border-line bg-surface shadow-card">
-        <div className="flex items-center justify-between gap-4 bg-[#1746c7] px-5 py-3 text-white">
+        <div className="flex items-center justify-between gap-4 bg-[#1746c7] px-5 py-3 text-white dark:border-b dark:border-white/10 dark:bg-[#141414]">
           <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em]">
             <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
             Season canvas
@@ -313,7 +313,7 @@ export function LandingPage() {
 
       <main>
         <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(48%_48%_at_50%_0%,rgba(47,107,255,0.13),transparent_70%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(48%_48%_at_50%_0%,rgba(47,107,255,0.13),transparent_70%)] dark:bg-[radial-gradient(48%_48%_at_50%_0%,rgba(255,255,255,0.06),transparent_70%)]" />
           <div className="relative mx-auto max-w-[1180px] px-5 pb-16 pt-16 sm:px-8 sm:pt-24">
             <div className="mx-auto max-w-[940px] text-center">
               <div className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
@@ -325,7 +325,9 @@ export function LandingPage() {
               <h1 className="mt-6 font-display text-[54px] leading-[0.9] tracking-[-0.055em] text-ink sm:text-[80px] lg:text-[104px]">
                 The whole season,
                 <br />
-                in one <span className="serif-em text-blue">clear</span> view.
+                in one{" "}
+                <span className="serif-em text-blue dark:text-[#a3a3a3]">clear</span>{" "}
+                view.
               </h1>
 
               <p className="mx-auto mt-6 max-w-[560px] text-[15px] leading-[1.75] text-muted sm:text-[17px]">
@@ -519,7 +521,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section id="privacy" className="scroll-mt-20 relative overflow-hidden bg-[#1746c7] text-white">
+        <section id="privacy" className="scroll-mt-20 relative overflow-hidden bg-[#1746c7] text-white dark:border-y dark:border-white/10 dark:bg-[#0d0d0d]">
           <div className="login-grid absolute inset-0 opacity-20" />
           <div className="relative mx-auto max-w-[1180px] px-5 py-16 sm:px-8 sm:py-20">
             <div className="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-center">
