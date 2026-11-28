@@ -10,7 +10,6 @@ import {
   Check,
   ShieldCheck,
 } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Wordmark } from "@/components/logo";
 import { useData } from "@/lib/store";
 import type { FlowLane } from "@/lib/types";
@@ -296,7 +295,6 @@ export function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <ThemeToggle />
             <Link
               href={openHref}
               className="group inline-flex items-center gap-1.5 text-[12px] font-extrabold text-ink"
@@ -657,7 +655,6 @@ export function LandingPage() {
             <Link href={openHref} className="transition hover:text-ink">
               {signedIn ? "Dashboard" : "Sign in"}
             </Link>
-            <ThemeToggle />
           </div>
         </div>
         <div className="mx-auto flex max-w-[1180px] flex-col gap-2 border-t border-line px-5 py-4 font-mono text-[8.5px] uppercase tracking-[0.1em] text-faint sm:flex-row sm:items-center sm:justify-between sm:px-8">

@@ -10,7 +10,6 @@ import {
   Settings,
 } from "lucide-react";
 import { Avatar, Badge, Button } from "@/components/ui";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Wordmark } from "@/components/logo";
 import { useData } from "@/lib/store";
 import { cn } from "@/lib/utils";
@@ -109,24 +108,16 @@ export function AppShell({ children }: { children: ReactNode }) {
                   {profile?.role === "admin" ? "Admin" : "Member"}
                 </p>
               </div>
-            </div>
-            <div className="mt-2 flex items-center justify-between border-t border-line pt-1.5">
-              <span className="text-[9px] uppercase tracking-[0.1em] text-faint">
-                Theme
-              </span>
-              <div className="flex items-center gap-0.5">
-                <ThemeToggle />
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8"
-                  aria-label="Sign out"
-                  title="Sign out"
-                  onClick={() => void signOut()}
-                >
-                  <LogOut size={14} />
-                </Button>
-              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 shrink-0"
+                aria-label="Sign out"
+                title="Sign out"
+                onClick={() => void signOut()}
+              >
+                <LogOut size={14} />
+              </Button>
             </div>
           </div>
         </div>
@@ -138,7 +129,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Wordmark />
           </Link>
           <div className="flex items-center gap-1">
-            <ThemeToggle />
             <Button
               variant="ghost"
               size="icon"

@@ -3,7 +3,6 @@ import { Instrument_Serif, JetBrains_Mono, Manrope } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 import { CategoryProvider } from "@/components/category-provider";
-import { ThemeProvider } from "@/components/theme-provider";
 import { DataProvider } from "@/lib/store";
 
 const instrument = Instrument_Serif({
@@ -34,40 +33,34 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef3f8" },
-    { media: "(prefers-color-scheme: dark)", color: "#050505" },
-  ],
+  themeColor: "#050505",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${instrument.variable} ${manrope.variable} ${jetbrains.variable} h-full`}
+      className={`${instrument.variable} ${manrope.variable} ${jetbrains.variable} dark h-full`}
     >
       <body className="min-h-full bg-bg font-sans text-ink antialiased">
-        <ThemeProvider>
-          <DataProvider>
-            <CategoryProvider>
-              {children}
-              <Toaster
-                position="top-right"
-                closeButton
-                toastOptions={{
-                  style: {
-                    background: "var(--surface)",
-                    color: "var(--ink)",
-                    border: "1px solid var(--line)",
-                    borderRadius: "18px",
-                    boxShadow: "var(--shadow-card)",
-                  },
-                }}
-              />
-            </CategoryProvider>
-          </DataProvider>
-        </ThemeProvider>
+        <DataProvider>
+          <CategoryProvider>
+            {children}
+            <Toaster
+              position="top-right"
+              closeButton
+              toastOptions={{
+                style: {
+                  background: "var(--surface)",
+                  color: "var(--ink)",
+                  border: "1px solid var(--line)",
+                  borderRadius: "18px",
+                  boxShadow: "var(--shadow-card)",
+                },
+              }}
+            />
+          </CategoryProvider>
+        </DataProvider>
       </body>
     </html>
   );

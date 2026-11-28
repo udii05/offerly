@@ -14,7 +14,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Wordmark } from "@/components/logo";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Button, Input } from "@/components/ui";
 import { useData } from "@/lib/store";
 
@@ -64,9 +63,6 @@ export default function LoginPage() {
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden p-4 sm:p-6">
       <div className="page-grain" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_-10%,rgba(47,107,255,0.13),transparent_65%),radial-gradient(45%_45%_at_100%_100%,rgba(91,108,255,0.1),transparent_60%)] dark:bg-[radial-gradient(60%_60%_at_50%_-10%,rgba(255,255,255,0.07),transparent_65%),radial-gradient(45%_45%_at_100%_100%,rgba(255,255,255,0.04),transparent_60%)]" />
-      <div className="absolute right-4 top-4 z-20 sm:right-6 sm:top-6">
-        <ThemeToggle />
-      </div>
       <div className="animate-rise relative grid w-full max-w-[1080px] overflow-hidden rounded-[26px] border border-line bg-surface shadow-float md:grid-cols-[1.04fr_0.96fr]">
         <section className="relative hidden min-h-[640px] flex-col justify-between overflow-hidden bg-[#0b1626] p-10 text-white dark:bg-[#0a0a0a] md:flex">
           <div className="login-grid absolute inset-0 opacity-60" />
