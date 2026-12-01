@@ -88,7 +88,7 @@ Restart the dev server:
 npm run dev
 ```
 
-Open `http://localhost:3000`. The login screen should show “Private workspace” instead of the local preview panel. Sign in with your account. The sidebar should say “Cloud sync”.
+Open `http://localhost:3000`. The login screen should show “Invite-only workspace” instead of the local preview panel. Sign in with your account. The sidebar should say “Cloud sync”.
 
 ## 8. Verify RLS
 

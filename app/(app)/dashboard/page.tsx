@@ -145,7 +145,7 @@ export default function DashboardPage() {
                 Cloud sync
               </Badge>
               <p className="text-[11px] text-faint">
-                Private Supabase workspace · your rounds save automatically.
+                Supabase workspace · your rounds save automatically.
               </p>
             </>
           )}
@@ -419,7 +419,7 @@ export default function DashboardPage() {
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 text-[10px] text-faint">
         <span className="inline-flex items-center gap-1.5">
-          <Sparkles size={11} /> Private workspace for {firstName}
+          <Sparkles size={11} /> Placement workspace for {firstName}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <Clock3 size={11} />{" "}

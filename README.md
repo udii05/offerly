@@ -1,6 +1,6 @@
 # Offerly
 
-**A private placement tracker for on-campus and off-campus applications.**
+**A placement tracker for on-campus and off-campus applications.**
 
 Offerly keeps on-campus and off-campus placement separate, records every shortlist and round, and turns the whole season into one clear, private view of what is converting.
 
@@ -22,12 +22,12 @@ Offerly is designed around the questions that actually matter:
 
 ## Features
 
-- **Public landing page, private workspace.** A calm introduction at `/`, a private sign-in at `/login`, and the tracker at `/dashboard`.
+- **Public landing page, focused workspace.** A calm introduction at `/`, a sign-in at `/login`, and the tracker at `/dashboard`.
 - **On-campus + off-campus pipelines.** Shortlist gates and campus rounds stay separate from LinkedIn, Naukri, Wellfound, YC, referrals, and company applications.
 - **On-campus shortlist gate.** A passed shortlist unlocks later rounds; a failed shortlist closes the application at the first gate.
 - **Flexible rounds.** Add any number of OAs, screening calls, technical interviews, HR interviews, group discussions, managerial rounds, or other rounds. Rounds auto-label by type and stay in the order you log them.
 - **Off-campus outcomes.** Track silence, rejections, offers, withdrawals, and no-response applications.
-- **Placement flow graph.** A custom SVG from Applied → Next rounds → Interview call → Offered / Not offered / In progress / Withdrawn → Accepted / Declined / Awaiting decision.
+- **Placement flow graph.** A live animated branching preview on the landing page, plus the full interactive graph in Analytics — Applied → Next rounds → Interview call → Offered / Not offered / In progress / Withdrawn → Accepted / Declined / Awaiting decision.
 - **Analytics with definitions.** Interview call rate, offer rate, offer acceptance, shortlist rate, heard-back rate, round pass rates, weekly activity, and source performance.
 - **Company directory.** 211 seeded companies with logos, plus custom companies with automatic logo lookup and monogram fallback.
 - **CSV export.** A clean per-account export with a rounds summary.
@@ -36,6 +36,8 @@ Offerly is designed around the questions that actually matter:
 ## Screenshots
 
 ![Offerly dashboard](docs/screenshots/dashboard.png)
+
+![Live placement flow](docs/screenshots/live-flow.png)
 
 | Applications | Application detail |
 | --- | --- |
@@ -67,7 +69,7 @@ Offerly is designed around the questions that actually matter:
 Browser
   │
   ├── Public landing page
-  ├── Private sign-in
+  ├── Sign-in
   └── Authenticated workspace
         ├── Dashboard
         ├── Applications + round timelines
@@ -157,7 +159,7 @@ app/
     applications/        list + detail
     analytics/           rates, charts, placement flow
     settings/            profile, export, password
-  login/                 private sign-in
+  login/                 sign-in
 components/
   landing-page.tsx       editorial landing page
   placement-flow.tsx     custom SVG flow

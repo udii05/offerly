@@ -163,7 +163,7 @@ export default function SettingsPage() {
                   </h2>
                 </div>
                 <p className="mt-1 text-xs text-muted">
-                  Used for the greeting and your private workspace.
+                  Used for the greeting and your workspace.
                 </p>
               </div>
               <Badge tone="blue" dot>
@@ -315,7 +315,7 @@ export default function SettingsPage() {
               <div>
                 <p className="text-faint">Access</p>
                 <p className="mt-0.5 font-medium text-ink">
-                  Private admin · only you can see this data
+                  Admin · only you can see this data
                 </p>
               </div>
               <div>

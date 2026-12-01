@@ -81,7 +81,7 @@ export default function LoginPage() {
                   }}
                 />
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
-                  Private placement workspace
+                  Placement workspace
                 </span>
               </div>
               <h1 className="mt-5 text-[52px] leading-[0.95] tracking-[-0.045em] text-white">
@@ -91,7 +91,7 @@ export default function LoginPage() {
               </h1>
               <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/55">
                 Keep every application, shortlist, interview, and offer in one
-                quiet, private place.
+                quiet place.
               </p>
             </div>
           </div>
@@ -126,7 +126,7 @@ export default function LoginPage() {
               ))}
             </div>
             <p className="max-w-xs text-[11px] leading-relaxed text-white/30">
-              Private by default. Access is invite-only.
+              Access is invite-only.
             </p>
           </div>
         </section>
@@ -136,7 +136,7 @@ export default function LoginPage() {
             <Link href="/" aria-label="Back to Offerly home">
               <Wordmark />
             </Link>
-            <span className="text-[10px] text-faint">Private</span>
+            <span className="text-[10px] text-faint">Placement</span>
           </div>
           <div className="mx-auto w-full max-w-[360px]">
             <Link
@@ -154,7 +154,7 @@ export default function LoginPage() {
                 Sign in
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-muted">
-                Use your private Offerly account to open your workspace.
+                Use your Offerly account to open your workspace.
               </p>
             </div>
 
@@ -269,18 +269,18 @@ export default function LoginPage() {
                 <div className="mb-2 flex items-center gap-2">
                   <ShieldCheck size={13} className="text-blue" />
                   <p className="text-[11px] font-semibold text-blue">
-                    Private workspace
+                    Invite-only workspace
                   </p>
                 </div>
                 <p className="text-[10px] leading-relaxed text-muted">
-                  Sign in with the private email and password created for your
+                  Sign in with the email and password created for your
                   account. Access is invite-only.
                 </p>
               </div>
             )}
 
             <div className="mt-6 flex items-center justify-center gap-4 font-mono text-[9px] uppercase tracking-[0.1em] text-faint">
-              <span>Private workspace</span>
+              <span>Invite-only workspace</span>
               <span className="h-1 w-1 rounded-full bg-line-strong" />
               <span>On-campus &amp; off-campus</span>
             </div>

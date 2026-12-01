@@ -305,6 +305,16 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   }
 }
 
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+.flow-line {
+  animation: flow-dash 2.2s linear infinite;
+}
+
 @keyframes pulse-soft {
   0%,
   100% {

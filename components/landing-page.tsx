@@ -8,8 +8,8 @@ import {
   BarChart3,
   CalendarDays,
   Check,
-  ShieldCheck,
 } from "lucide-react";
+import { LiveFlow } from "@/components/live-flow";
 import { Wordmark } from "@/components/logo";
 import { useData } from "@/lib/store";
 import type { FlowLane } from "@/lib/types";
@@ -53,7 +53,7 @@ const DEMO_LANES: FlowLane[] = [
 const NAV = [
   { href: "#offer", label: "What it does" },
   { href: "#rounds", label: "Rounds" },
-  { href: "#privacy", label: "Privacy" },
+  { href: "#flow", label: "Live flow" },
 ];
 
 const TRACKS = [
@@ -256,7 +256,7 @@ function SeasonCanvas() {
             </div>
             <div className="mt-5 border-t border-line pt-4">
               <p className="text-[10px] leading-relaxed text-muted">
-                A private snapshot of both pipelines, without the spreadsheet.
+                A snapshot of both pipelines, without the spreadsheet.
               </p>
             </div>
           </aside>
@@ -316,7 +316,7 @@ export function LandingPage() {
             <div className="mx-auto max-w-[940px] text-center">
               <div className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
                 <span className="h-3 w-px bg-blue" />
-                A private placement tracker
+                A placement tracker
                 <span className="h-3 w-px bg-blue" />
               </div>
 
@@ -351,7 +351,7 @@ export function LandingPage() {
               </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[9px] uppercase tracking-[0.1em] text-faint">
-                <span>Private workspace</span>
+                <span>Placement workspace</span>
                 <span className="text-line-strong">/</span>
                 <span>Row-level security</span>
                 <span className="text-line-strong">/</span>
@@ -519,41 +519,68 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section id="privacy" className="scroll-mt-20 relative overflow-hidden bg-[#1746c7] text-white dark:border-y dark:border-white/10 dark:bg-[#0d0d0d]">
-          <div className="login-grid absolute inset-0 opacity-20" />
+        <section
+          id="flow"
+          className="scroll-mt-20 relative overflow-hidden bg-[#080808]"
+        >
+          <div className="login-grid absolute inset-0 opacity-15" />
           <div className="relative mx-auto max-w-[1180px] px-5 py-16 sm:px-8 sm:py-20">
-            <div className="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-center">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
-                  03 / Privacy
+            <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-[620px]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                  03 / Live flow
                 </p>
-                <h2 className="mt-4 max-w-[560px] font-display text-[42px] leading-[1] tracking-[-0.045em] text-white sm:text-[56px]">
-                  Private is the default.
+                <h2 className="mt-4 font-display text-[42px] leading-[1] tracking-[-0.045em] text-ink sm:text-[56px]">
+                  Watch the season{" "}
+                  <span className="serif-em text-muted">branch.</span>
                 </h2>
-                <p className="mt-4 max-w-[480px] text-[14px] leading-[1.7] text-white/65">
-                  Every application and round is protected by Supabase row-level
-                  security. Access is invite-only, and each workspace stays
-                  isolated.
+                <p className="mt-4 max-w-[480px] text-[14px] leading-[1.7] text-muted">
+                  One root, two tracks, and every round opening a new branch. This
+                  is the graph the tracker builds as you log.
                 </p>
               </div>
-              <div className="rounded-[18px] border border-white/20 bg-white/10 p-5">
-                <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/55">
-                  The rule
-                </p>
-                <p className="mt-3 font-mono text-[13px] text-white">
-                  auth.uid() = user_id
-                </p>
-                <p className="mt-2 text-[11px] leading-relaxed text-white/55">
-                  Enforced in Postgres, not just hidden in the interface.
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="rounded-full border border-white/20 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.08em] text-white/70">
-                    RLS on every row
+              <span className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white/[0.04] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted sm:self-auto">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/50" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+                </span>
+                Live mockup
+              </span>
+            </div>
+
+            <div className="rounded-[22px] border border-line bg-surface/30 p-3 shadow-card sm:p-5">
+              <div className="flex items-center justify-between gap-3 border-b border-line px-2 pb-3 sm:px-3">
+                <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
+                  Live season graph
+                </span>
+                <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-faint">
+                  auto-advancing preview
+                </span>
+              </div>
+              <div className="overflow-x-auto pt-3">
+                <LiveFlow />
+              </div>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line px-2 pt-3 sm:px-3">
+                {[
+                  ["var(--ink)", "On-campus"],
+                  ["var(--faint)", "Off-campus"],
+                  ["var(--surface-3)", "Rejected"],
+                  ["var(--ink)", "Offer"],
+                ].map(([color, label]) => (
+                  <span
+                    key={label}
+                    className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-faint"
+                  >
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ background: color }}
+                    />
+                    {label}
                   </span>
-                  <span className="rounded-full border border-white/20 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.08em] text-white/70">
-                    No public signup
-                  </span>
-                </div>
+                ))}
+                <span className="ml-auto font-mono text-[8px] uppercase tracking-[0.1em] text-faint">
+                  Demo values
+                </span>
               </div>
             </div>
           </div>
@@ -626,7 +653,7 @@ export function LandingPage() {
               See your season clearly.
             </h2>
             <p className="mx-auto mt-4 max-w-[430px] text-[14px] leading-relaxed text-muted">
-              Sign in to your private workspace. Your data stays yours.
+              Sign in to your workspace. Your data stays yours.
             </p>
             <div className="mt-7 flex justify-center">
               <CtaLink href={openHref}>
@@ -643,14 +670,14 @@ export function LandingPage() {
           <div className="flex items-center gap-4">
             <Wordmark />
             <span className="hidden h-4 w-px bg-line sm:block" />
-            <p className="text-[10.5px] text-faint">A private placement tracker.</p>
+            <p className="text-[10.5px] text-faint">A placement tracker.</p>
           </div>
           <div className="flex items-center gap-5 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
             <a href="#offer" className="transition hover:text-ink">
               What it does
             </a>
-            <a href="#privacy" className="transition hover:text-ink">
-              Privacy
+            <a href="#flow" className="transition hover:text-ink">
+              Live flow
             </a>
             <Link href={openHref} className="transition hover:text-ink">
               {signedIn ? "Dashboard" : "Sign in"}
@@ -660,7 +687,8 @@ export function LandingPage() {
         <div className="mx-auto flex max-w-[1180px] flex-col gap-2 border-t border-line px-5 py-4 font-mono text-[8.5px] uppercase tracking-[0.1em] text-faint sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <span>© 2026 Offerly.</span>
           <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck size={10} /> Private by design
+            <span className="h-1 w-1 rounded-full bg-faint" />
+            Placement season, one view.
           </span>
         </div>
       </footer>

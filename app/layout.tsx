@@ -28,7 +28,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Offerly — Placement tracker",
   description:
-    "Offerly is a private placement tracker for on-campus and off-campus applications. Every round, one clear view.",
+    "Offerly is a placement tracker for on-campus and off-campus applications. Every round, one clear view.",
   robots: { index: false, follow: false },
 };
 
