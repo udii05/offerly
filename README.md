@@ -31,7 +31,7 @@ Offerly is designed around the questions that actually matter:
 - **Analytics with definitions.** Interview call rate, offer rate, offer acceptance, shortlist rate, heard-back rate, round pass rates, weekly activity, and source performance.
 - **Company directory.** 211 seeded companies with logos, plus custom companies with automatic logo lookup and monogram fallback.
 - **CSV export.** A clean per-account export with a rounds summary.
-- **Monochrome dark theme.** Black and charcoal surfaces, white text, and grey accents. No light mode.
+- **Dark theme with a sage accent.** Black and charcoal surfaces, white text, grey structure, and a restrained sage accent. No light mode.
 
 ## Screenshots
 
@@ -199,7 +199,8 @@ Production: [https://offerly-app.vercel.app](https://offerly-app.vercel.app)
 
 ## Design notes
 
-- Monochrome dark theme throughout: black and charcoal surfaces, white text, grey accents, dot-grid background, hairline borders, and editorial serif headlines.
+- Dark theme throughout: black and charcoal surfaces, white text, grey structure, dot-grid background, hairline borders, and editorial serif headlines.
+- A single sage accent is used sparingly: the logo mark, the hero emphasis, live-flow motion, offers, and positive states.
 - Instrument Serif for display, Manrope for UI, JetBrains Mono for labels and metadata.
 - The placement flow is a custom SVG. Stage counts are cumulative reach, not a strict funnel, so an application rejected at the first gate remains in Applied and Not offered without pretending it reached an interview.
 - Interview call rate counts screening, technical, managerial, and HR rounds. OAs and group discussions do not count.

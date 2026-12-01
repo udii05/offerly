@@ -26,6 +26,8 @@
   --red-soft: rgba(220, 61, 67, 0.1);
   --sky: #0ea5e9;
   --sky-soft: rgba(14, 165, 233, 0.12);
+  --sage: #a3b18a;
+  --sage-soft: rgba(163, 177, 138, 0.14);
   --dot: rgba(11, 22, 38, 0.075);
   --marquee-bg: #0b1626;
   --marquee-text: #7fa6ff;
@@ -54,8 +56,8 @@
   --blue-soft: rgba(255, 255, 255, 0.1);
   --violet: #a3a3a3;
   --violet-soft: rgba(255, 255, 255, 0.08);
-  --emerald: #f5f5f5;
-  --emerald-soft: rgba(255, 255, 255, 0.12);
+  --emerald: var(--sage);
+  --emerald-soft: var(--sage-soft);
   --amber: #bdbdbd;
   --amber-soft: rgba(255, 255, 255, 0.07);
   --red: #d4d4d4;
@@ -97,6 +99,8 @@
   --color-red-soft: var(--red-soft);
   --color-sky: var(--sky);
   --color-sky-soft: var(--sky-soft);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
@@ -144,8 +148,8 @@ h2 {
 }
 
 .dark ::selection {
-  background: #f5f5f5;
-  color: #050505;
+  background: var(--sage);
+  color: #0a0a0a;
 }
 
 button,
@@ -169,7 +173,7 @@ button:disabled {
 }
 
 .dark :focus-visible {
-  outline-color: #f5f5f5;
+  outline-color: var(--sage);
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator,

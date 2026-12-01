@@ -167,7 +167,7 @@ const EDGE_COLOR: Record<Edge["kind"], string> = {
   on: "var(--ink)",
   off: "var(--faint)",
   reject: "var(--faint)",
-  offer: "var(--ink)",
+  offer: "var(--sage)",
 };
 
 const EDGE_OPACITY: Record<Edge["kind"], number> = {
@@ -187,20 +187,35 @@ function edgePath(from: FlowNode, to: FlowNode) {
 }
 
 function NodeBox({ node }: { node: FlowNode }) {
-  const dark = node.tone === "root" || node.tone === "offer";
+  const root = node.tone === "root";
+  const offer = node.tone === "offer";
   const rejected = node.tone === "rejected";
-  const fill = dark
+  const fill = root
     ? "var(--ink)"
-    : rejected
-      ? "var(--surface-2)"
-      : "var(--surface)";
-  const stroke = dark
+    : offer
+      ? "var(--sage)"
+      : rejected
+        ? "var(--surface-2)"
+        : "var(--surface)";
+  const stroke = root
     ? "var(--ink)"
-    : node.tone === "rejected"
-      ? "var(--line)"
-      : "var(--line-strong)";
-  const labelColor = dark ? "var(--bg)" : "var(--muted)";
-  const countColor = dark ? "var(--bg)" : rejected ? "var(--muted)" : "var(--ink)";
+    : offer
+      ? "var(--sage)"
+      : rejected
+        ? "var(--line)"
+        : "var(--line-strong)";
+  const labelColor = root
+    ? "var(--bg)"
+    : offer
+      ? "#0a0a0a"
+      : "var(--muted)";
+  const countColor = root
+    ? "var(--bg)"
+    : offer
+      ? "#0a0a0a"
+      : rejected
+        ? "var(--muted)"
+        : "var(--ink)";
   const bar =
     node.accent === "on"
       ? "var(--ink)"
@@ -220,7 +235,7 @@ function NodeBox({ node }: { node: FlowNode }) {
         stroke={stroke}
         strokeWidth={1}
       />
-      {!dark ? (
+      {!root && !offer ? (
         <rect
           x={node.x + 8}
           y={node.y + 9}
@@ -237,7 +252,7 @@ function NodeBox({ node }: { node: FlowNode }) {
         fill={labelColor}
         fontSize={7}
         letterSpacing="0.1em"
-        opacity={dark ? 0.62 : 1}
+        opacity={root || offer ? 0.62 : 1}
         style={{ fontFamily: "var(--font-manrope)", fontWeight: 600 }}
       >
         {node.label}
@@ -246,7 +261,7 @@ function NodeBox({ node }: { node: FlowNode }) {
         x={node.x + 15}
         y={node.y + 35}
         fill={countColor}
-        fontSize={node.tone === "root" ? 20 : 18}
+        fontSize={root ? 20 : 18}
         style={{ fontFamily: "var(--font-instrument)" }}
       >
         {node.count}
@@ -284,7 +299,7 @@ export function LiveFlow() {
               className="flow-line"
             />
             {edge.main ? (
-              <circle r={2.1} fill={color} opacity={0.85}>
+              <circle r={2.1} fill="var(--sage)" opacity={0.9}>
                 <animateMotion
                   dur={`${3.4 + index * 0.22}s`}
                   begin={`${index * 0.24}s`}

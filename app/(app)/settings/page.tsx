@@ -265,14 +265,14 @@ export default function SettingsPage() {
                   </Button>
                 </div>
               ) : (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue/15 bg-blue-soft/20 px-3.5 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald/15 bg-emerald-soft/20 px-3.5 py-3">
                   <div>
-                    <p className="text-xs font-semibold text-blue">Cloud sync active</p>
+                    <p className="text-xs font-semibold text-emerald">Cloud sync active</p>
                     <p className="mt-0.5 text-[10px] text-faint">
                       Applications are stored in Supabase and available across your devices.
                     </p>
                   </div>
-                  <Badge tone="blue" dot>
+                  <Badge tone="emerald" dot>
                     Connected
                   </Badge>
                 </div>
@@ -368,7 +368,7 @@ export default function SettingsPage() {
               again after clearing.
             </div>
           ) : (
-              <div className="rounded-2xl border border-blue/15 bg-blue-soft/20 px-4 py-3 text-[10px] leading-relaxed text-blue">
+              <div className="rounded-2xl border border-emerald/15 bg-emerald-soft/20 px-4 py-3 text-[10px] leading-relaxed text-emerald">
               Cloud mode is active. Sign in from your devices, and each account
               only ever sees its own applications.
             </div>

@@ -75,7 +75,7 @@ export function RoundPerformanceChart({ data }: { data: RoundPerformance[] }) {
             dataKey="rate"
             name="Pass rate"
             unit="%"
-            fill="var(--blue)"
+            fill="var(--sage)"
             radius={[0, 6, 6, 0]}
             barSize={13}
           />
@@ -153,7 +153,7 @@ export function ActivityChart({ data }: { data: WeeklyActivity[] }) {
             dataKey="interviewRate"
             name="Interview rate"
             unit="%"
-            stroke="var(--blue)"
+            stroke="var(--sage)"
             strokeWidth={2}
             dot={false}
             connectNulls={false}

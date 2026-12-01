@@ -141,7 +141,7 @@ export default function DashboardPage() {
             </>
           ) : (
             <>
-              <Badge tone="blue" dot>
+              <Badge tone="emerald" dot>
                 Cloud sync
               </Badge>
               <p className="text-[11px] text-faint">

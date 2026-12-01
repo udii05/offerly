@@ -67,7 +67,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   />
                   {item.label}
                   {active ? (
-                    <span className="ml-auto h-1.5 w-1.5 rounded-full bg-blue" />
+                    <span className="ml-auto h-1.5 w-1.5 rounded-full bg-sage" />
                   ) : null}
                 </Link>
               );
@@ -79,8 +79,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="mb-3 rounded-2xl border border-line bg-surface-2/60 p-3">
             <div className="flex items-center gap-2">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue opacity-40" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-blue" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-40" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-sage" />
               </span>
               <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
                 {mode === "cloud" ? "Cloud sync" : "Local preview"}

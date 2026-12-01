@@ -324,7 +324,7 @@ export function LandingPage() {
                 The whole season,
                 <br />
                 in one{" "}
-                <span className="serif-em text-blue dark:text-[#a3a3a3]">clear</span>{" "}
+                <span className="serif-em text-sage">clear</span>{" "}
                 view.
               </h1>
 
@@ -541,8 +541,8 @@ export function LandingPage() {
               </div>
               <span className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white/[0.04] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted sm:self-auto">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/50" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage/50" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-sage" />
                 </span>
                 Live mockup
               </span>
@@ -565,7 +565,7 @@ export function LandingPage() {
                   ["var(--ink)", "On-campus"],
                   ["var(--faint)", "Off-campus"],
                   ["var(--surface-3)", "Rejected"],
-                  ["var(--ink)", "Offer"],
+                  ["var(--sage)", "Offer"],
                 ].map(([color, label]) => (
                   <span
                     key={label}
@@ -687,7 +687,7 @@ export function LandingPage() {
         <div className="mx-auto flex max-w-[1180px] flex-col gap-2 border-t border-line px-5 py-4 font-mono text-[8.5px] uppercase tracking-[0.1em] text-faint sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <span>© 2026 Offerly.</span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-1 w-1 rounded-full bg-faint" />
+            <span className="h-1 w-1 rounded-full bg-sage" />
             Placement season, one view.
           </span>
         </div>
