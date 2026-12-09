@@ -7,24 +7,24 @@
   --surface: #fbfaf6;
   --surface-2: #ece9df;
   --surface-3: #e0dccf;
-  --ink: #14160f;
-  --ink-2: #2d3225;
-  --muted: #666b5d;
-  --faint: #8a8f80;
-  --line: rgba(20, 22, 15, 0.12);
-  --line-strong: rgba(20, 22, 15, 0.22);
+  --ink: #0b0d08;
+  --ink-2: #20241b;
+  --muted: #454a3d;
+  --faint: #626759;
+  --line: rgba(11, 13, 8, 0.14);
+  --line-strong: rgba(11, 13, 8, 0.24);
   --blue: #14160f;
   --blue-2: #000000;
   --blue-soft: rgba(20, 22, 15, 0.08);
-  --violet: #747968;
+  --violet: #5d6253;
   --violet-soft: rgba(20, 22, 15, 0.06);
   --emerald: var(--sage);
   --emerald-soft: var(--sage-soft);
-  --amber: #a06a2c;
+  --amber: #80510f;
   --amber-soft: rgba(160, 106, 44, 0.12);
-  --red: #b3473f;
+  --red: #9f322b;
   --red-soft: rgba(179, 71, 63, 0.1);
-  --sky: #8a8f80;
+  --sky: #666b5c;
   --sky-soft: rgba(20, 22, 15, 0.05);
   --sage: #5f7a4a;
   --sage-soft: rgba(95, 122, 74, 0.14);
@@ -47,8 +47,8 @@
   --surface-3: #1f1f1f;
   --ink: #f5f5f5;
   --ink-2: #d4d4d4;
-  --muted: #a3a3a3;
-  --faint: #737373;
+  --muted: #b5b5b5;
+  --faint: #8a8a8a;
   --line: rgba(255, 255, 255, 0.1);
   --line-strong: rgba(255, 255, 255, 0.22);
   --blue: #e5e5e5;
@@ -137,8 +137,8 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-h1,
-h2 {
+h1:not(.font-sans),
+h2:not(.font-sans) {
   font-family: var(--font-instrument), Georgia, serif;
   font-weight: 400;
   letter-spacing: -0.035em;

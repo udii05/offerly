@@ -85,7 +85,7 @@ export default function ApplicationDetailPage() {
       <div className="animate-fade">
         <Link
           href="/applications"
-          className="mb-5 inline-flex items-center gap-1.5 text-[11px] font-medium text-muted transition hover:text-ink"
+          className="mb-5 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted transition hover:text-ink"
         >
           <ArrowLeft size={13} /> Back to applications
         </Link>
@@ -156,7 +156,7 @@ export default function ApplicationDetailPage() {
     <div className="animate-fade">
       <Link
         href="/applications"
-        className="mb-5 inline-flex items-center gap-1.5 text-[11px] font-medium text-muted transition hover:text-ink"
+        className="mb-5 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted transition hover:text-ink"
       >
         <ArrowLeft size={13} /> Back to applications
       </Link>
@@ -208,15 +208,15 @@ export default function ApplicationDetailPage() {
         </div>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(300px,0.8fr)]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(320px,0.8fr)]">
         <div className="space-y-4">
           {application.category === "on_campus" ? (
-            <Card className="p-5">
+            <Card className="p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
                     <ListChecks size={15} className="text-blue" />
-                    <h2 className="font-display text-base font-normal tracking-[-0.02em] text-ink">
+                    <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
                       Shortlist gate
                     </h2>
                     {shortlist ? (
@@ -237,13 +237,13 @@ export default function ApplicationDetailPage() {
                       </Badge>
                     ) : null}
                   </div>
-                  <p className="mt-1 max-w-xl text-xs leading-relaxed text-muted">
+                  <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-muted">
                     The first hard stop. If you are not shortlisted, the on-campus
                     pipeline closes here. Later rounds only open after a pass.
                   </p>
                 </div>
                 {shortlist?.completed_at ? (
-                  <p className="font-mono text-[10px] text-faint">
+                  <p className="font-mono text-[11px] text-muted">
                     {formatDate(shortlist.completed_at)}
                   </p>
                 ) : null}
@@ -267,12 +267,12 @@ export default function ApplicationDetailPage() {
                   ]}
                 />
                 {shortlistLocked ? (
-                  <p className="mt-2 text-[11px] text-amber">
+                  <p className="mt-2 text-[12px] text-amber">
                     Reopen this application to change the shortlist result.
                   </p>
                 ) : null}
                 {shortlistValue === "failed" ? (
-                  <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-red">
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-red">
                     <XCircle size={12} /> Closed at the first gate. No later rounds can be added.
                   </p>
                 ) : null}
@@ -284,12 +284,12 @@ export default function ApplicationDetailPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-display text-lg font-normal tracking-[-0.02em] text-ink">
+                  <h2 className="font-sans text-xl font-extrabold tracking-[-0.02em] text-ink">
                     Rounds
                   </h2>
                   <Badge tone="neutral">{application.rounds.length}</Badge>
                 </div>
-                <p className="mt-1 text-xs text-muted">
+                <p className="mt-2 text-[13px] leading-relaxed text-muted">
                   Logged in order. Pending rounds with a date appear on the dashboard.
                 </p>
               </div>
@@ -307,7 +307,7 @@ export default function ApplicationDetailPage() {
               </Button>
             </div>
 
-            <div className="p-5">
+            <div className="p-6">
               {application.rounds.length === 0 ? (
                 <EmptyState
                   icon={<Layers size={18} />}
@@ -341,7 +341,7 @@ export default function ApplicationDetailPage() {
                 />
               )}
               {!gate.ok ? (
-                <p className="mt-4 rounded-xl border border-amber/15 bg-amber-soft/30 px-3 py-2 text-[11px] text-amber">
+                <p className="mt-5 rounded-xl border border-amber/15 bg-amber-soft/30 px-4 py-3 text-[12.5px] leading-relaxed text-amber">
                   {gate.reason}
                 </p>
               ) : null}
@@ -350,11 +350,11 @@ export default function ApplicationDetailPage() {
         </div>
 
         <div className="space-y-4">
-          <Card className="p-5">
-            <h2 className="font-display text-base font-normal tracking-[-0.02em] text-ink">
+          <Card className="p-6">
+            <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
               Status
             </h2>
-            <p className="mt-1 text-[11px] leading-relaxed text-muted">
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
               Move the application to its current real-world state.
             </p>
             <div className="mt-3">
@@ -377,13 +377,13 @@ export default function ApplicationDetailPage() {
             </div>
           </Card>
 
-          <Card className="p-5">
-            <h2 className="font-display text-base font-normal tracking-[-0.02em] text-ink">
+          <Card className="p-6">
+            <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
               Snapshot
             </h2>
             <div className="mt-3 space-y-3">
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 text-[11px] text-muted">
+                <span className="inline-flex items-center gap-2 text-[12.5px] text-muted">
                   <Activity size={13} className="text-faint" /> Current stage
                 </span>
                 <Badge tone={stage >= 3 ? "amber" : stage >= 1 ? "violet" : "neutral"}>
@@ -391,7 +391,7 @@ export default function ApplicationDetailPage() {
                 </Badge>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 text-[11px] text-muted">
+                <span className="inline-flex items-center gap-2 text-[12.5px] text-muted">
                   <CheckCircle2 size={13} className="text-faint" /> Interview call
                 </span>
                 <Badge tone={interview ? "blue" : "neutral"}>
@@ -399,29 +399,29 @@ export default function ApplicationDetailPage() {
                 </Badge>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 text-[11px] text-muted">
+                <span className="inline-flex items-center gap-2 text-[12.5px] text-muted">
                   <Clock3 size={13} className="text-faint" /> Last update
                 </span>
-                <span className="text-[11px] text-muted">
+                <span className="text-[12.5px] text-muted">
                   {formatRelativeDays(application.updated_at)}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 text-[11px] text-muted">
+                <span className="inline-flex items-center gap-2 text-[12.5px] text-muted">
                   <CalendarDays size={13} className="text-faint" /> Applied
                 </span>
-                <span className="text-[11px] text-muted">
+                <span className="text-[12.5px] text-muted">
                   {formatDate(application.applied_on)}
                 </span>
               </div>
             </div>
           </Card>
 
-          <Card className="p-5">
-            <h2 className="font-display text-base font-normal tracking-[-0.02em] text-ink">
+          <Card className="p-6">
+            <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
               Details
             </h2>
-            <div className="mt-3 space-y-2.5 text-[11px]">
+            <div className="mt-4 space-y-3 text-[12.5px]">
               <div className="flex items-start justify-between gap-3">
                 <span className="text-muted">Source</span>
                 <span className="text-right font-medium text-ink">
@@ -469,11 +469,11 @@ export default function ApplicationDetailPage() {
               ) : null}
             </div>
 
-            <div className="mt-4 border-t border-line pt-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-faint">
+            <div className="mt-5 border-t border-line pt-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">
                 Notes
               </p>
-              <p className="mt-1.5 whitespace-pre-wrap text-[11px] leading-relaxed text-muted">
+              <p className="mt-2 whitespace-pre-wrap text-[12.5px] leading-relaxed text-muted">
                 {application.notes || "No notes yet."}
               </p>
             </div>
@@ -486,7 +486,7 @@ export default function ApplicationDetailPage() {
           >
             <Trash2 size={14} /> Delete application
           </Button>
-          <p className="px-1 text-center text-[10px] text-faint">
+          <p className="px-1 text-center text-[11px] text-muted">
             Deleting removes all rounds for this application.
           </p>
         </div>
@@ -540,7 +540,7 @@ export default function ApplicationDetailPage() {
           </>
         }
       >
-        <div className="rounded-xl border border-red/15 bg-red-soft/40 px-3 py-3 text-xs leading-relaxed text-red">
+        <div className="rounded-xl border border-red/15 bg-red-soft/40 px-4 py-4 text-[13px] leading-relaxed text-red">
           This is a hard delete. Export your CSV first if you want a record.
         </div>
       </Modal>
@@ -580,7 +580,7 @@ export default function ApplicationDetailPage() {
           </>
         }
       >
-        <p className="text-xs leading-relaxed text-muted">
+        <p className="text-[13px] leading-relaxed text-muted">
           Removing a round changes your stage and analytics. The shortlisting round
           cannot be deleted; use the shortlist control instead.
         </p>

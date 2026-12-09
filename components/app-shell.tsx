@@ -35,7 +35,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[236px] flex-col border-r border-line bg-surface/70 backdrop-blur-xl lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[252px] flex-col border-r border-line bg-surface/70 backdrop-blur-xl lg:flex">
         <div className="px-5 pb-5 pt-6">
           <Link href="/dashboard" aria-label="Offerly dashboard">
             <Wordmark />
@@ -43,7 +43,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
 
         <nav className="flex-1 px-3">
-          <p className="mb-2 px-3 font-mono text-[9px] uppercase tracking-[0.16em] text-faint">
+          <p className="mb-2 px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
             Workspace
           </p>
           <div className="space-y-1">
@@ -55,7 +55,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "group flex items-center gap-3 rounded-full px-3.5 py-2.5 text-[13px] font-bold transition-colors",
+                    "group flex items-center gap-3 rounded-full px-3.5 py-2.5 text-[14px] font-bold transition-colors",
                     active
                       ? "bg-ink text-bg shadow-sm"
                       : "text-muted hover:bg-surface-2 hover:text-ink",
@@ -83,11 +83,11 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-40" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-sage" />
               </span>
-              <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
+              <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
                 {mode === "cloud" ? "Cloud sync" : "Local preview"}
               </p>
             </div>
-            <p className="mt-1.5 text-[10px] leading-relaxed text-faint">
+            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
               {mode === "cloud"
                 ? "Supabase connected. Each account only sees its own applications."
                 : "Stored in this browser. Add Supabase keys to switch to cloud sync."}
@@ -101,10 +101,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                 className="h-8 w-8 rounded-full"
               />
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-semibold leading-tight text-ink">
+                <p className="text-[12px] font-semibold leading-tight text-ink">
                   {profile?.full_name ?? "Loading"}
                 </p>
-                <p className="mt-0.5 truncate text-[9px] text-faint">
+                <p className="mt-0.5 truncate text-[10px] text-faint">
                   {profile?.branch ?? "—"} ·{" "}
                   {profile?.role === "admin" ? "Admin" : "Member"}
                 </p>
@@ -121,7 +121,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Button>
             </div>
             <div className="mt-2 flex items-center justify-between border-t border-line pt-1.5">
-              <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-faint">
+              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-faint">
                 Theme
               </span>
               <ThemeToggle />
@@ -156,7 +156,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition",
+                  "inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12px] font-medium transition",
                   active ? "bg-ink text-bg" : "text-muted hover:bg-surface-2",
                 )}
               >
@@ -168,8 +168,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
       </header>
 
-      <main className="lg:pl-[236px]">
-        <div className="mx-auto w-full max-w-[1280px] px-4 py-6 sm:px-7 sm:py-8 lg:px-10 lg:py-9">
+      <main className="lg:pl-[252px]">
+        <div className="mx-auto w-full max-w-[1360px] px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
           {children}
         </div>
       </main>

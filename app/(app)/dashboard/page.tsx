@@ -51,7 +51,7 @@ import type { AttentionItem, UpcomingRound } from "@/lib/types";
 
 export default function DashboardPage() {
   const router = useRouter();
-  const { applications, currentUser, mode } = useData();
+  const { applications, currentUser } = useData();
   const { category } = useCategory();
   const [addOpen, setAddOpen] = useState(false);
   const [now] = useState(() => Date.now());
@@ -124,42 +124,9 @@ export default function DashboardPage() {
   }, [scoped, now]);
 
   const name = currentUser?.profile.full_name.split(" ")[0] ?? "there";
-  const firstName = currentUser?.profile.full_name ?? name;
 
   return (
     <div className="animate-fade">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          {mode === "local" ? (
-            <>
-              <Badge tone="blue" dot>
-                Preview data loaded
-              </Badge>
-              <p className="text-[11px] text-faint">
-                Everything here is editable. Clear or reload it from Settings.
-              </p>
-            </>
-          ) : (
-            <>
-              <Badge tone="emerald" dot>
-                Cloud sync
-              </Badge>
-              <p className="text-[11px] text-faint">
-                Supabase workspace · your rounds save automatically.
-              </p>
-            </>
-          )}
-        </div>
-        <CategorySwitcher
-          counts={{
-            all: applications.length,
-            on_campus: applications.filter((app) => app.category === "on_campus").length,
-            off_campus: applications.filter((app) => app.category === "off_campus")
-              .length,
-          }}
-        />
-      </div>
-
       <PageHeader
         eyebrow={longDateToday()}
         title={
@@ -173,14 +140,25 @@ export default function DashboardPage() {
             : "Here is the shape of your placement season so far — opportunities, rounds, and what needs a nudge."
         }
         actions={
-          <Button variant="primary" onClick={() => setAddOpen(true)}>
-            <Plus size={15} />
-            Add application
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <CategorySwitcher
+              counts={{
+                all: applications.length,
+                on_campus: applications.filter((app) => app.category === "on_campus")
+                  .length,
+                off_campus: applications.filter((app) => app.category === "off_campus")
+                  .length,
+              }}
+            />
+            <Button variant="primary" size="lg" onClick={() => setAddOpen(true)}>
+              <Plus size={16} />
+              Add application
+            </Button>
+          </div>
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Applications"
           value={metrics.applications}
@@ -221,138 +199,136 @@ export default function DashboardPage() {
         />
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(310px,1fr)]">
-        <Card className="overflow-hidden p-5 sm:p-6">
-          <div className="mb-5 flex items-start justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="font-display text-lg font-normal tracking-[-0.02em] text-ink">
-                  Placement flow
-                </h2>
-                <Badge tone="neutral">{scoped.length} applications</Badge>
-              </div>
-              <p className="mt-1 text-xs text-muted">
-                How far each opportunity has travelled. Hover a node for its definition.
-              </p>
+      <Card className="mt-6 overflow-hidden p-6 sm:p-8">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h2 className="font-sans text-xl font-extrabold tracking-[-0.025em] text-ink sm:text-[22px]">
+                Placement flow
+              </h2>
+              <Badge tone="neutral">{scoped.length} applications</Badge>
             </div>
-            <Link
-              href="/analytics"
-              className="hidden items-center gap-1 text-[11px] font-medium text-blue transition hover:gap-2 sm:inline-flex"
-            >
-              View full graph <ArrowRight size={12} />
-            </Link>
+            <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-muted">
+              How far each opportunity has travelled. Hover a node for its definition.
+            </p>
           </div>
-          <PlacementFlow lanes={flowLanes} variant="compact" />
+          <Link
+            href="/analytics"
+            className="inline-flex items-center gap-1 text-[12px] font-semibold text-blue transition hover:gap-2"
+          >
+            View full graph <ArrowRight size={13} />
+          </Link>
+        </div>
+        <PlacementFlow lanes={flowLanes} variant="compact" />
+      </Card>
+
+      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+        <Card className="p-6">
+          <div className="mb-4 flex items-center justify-between">
+            <div>
+              <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
+                Upcoming rounds
+              </h2>
+              <p className="mt-1 text-[12px] text-muted">The next few dates on the calendar.</p>
+            </div>
+            <CalendarDays size={18} className="text-faint" />
+          </div>
+          {upcoming.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-line px-4 py-6 text-center text-[13px] leading-relaxed text-muted">
+              Nothing scheduled. Add a pending round with a date and it will appear here.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {upcoming.map(({ round, application }) => (
+                <Link
+                  key={round.id}
+                  href={`/applications/${application.id}`}
+                  className="group flex items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-surface-2"
+                >
+                  <span className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl border border-line bg-surface-2/70">
+                    <span className="font-mono text-[9px] uppercase leading-none text-muted">
+                      {monthShort(round.scheduled_at ?? "")}
+                    </span>
+                    <span className="mt-1 font-display text-base font-normal leading-none text-ink">
+                      {dayOfMonth(round.scheduled_at ?? "")}
+                    </span>
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[14px] font-semibold text-ink">
+                      {application.company.name}
+                    </span>
+                    <span className="mt-0.5 block truncate text-[12px] text-muted">
+                      {round.label} · {formatDateTime(round.scheduled_at)}
+                    </span>
+                  </span>
+                  <ChevronRight
+                    size={15}
+                    className="shrink-0 text-faint transition group-hover:translate-x-0.5 group-hover:text-muted"
+                  />
+                </Link>
+              ))}
+            </div>
+          )}
         </Card>
 
-        <div className="grid gap-4">
-          <Card className="p-5">
-            <div className="mb-3 flex items-center justify-between">
-              <div>
-                <h2 className="font-display text-base font-normal tracking-[-0.02em] text-ink">
-                  Upcoming rounds
-                </h2>
-                <p className="mt-0.5 text-[11px] text-faint">The next few dates on the calendar.</p>
-              </div>
-              <CalendarDays size={16} className="text-faint" />
+        <Card className="p-6">
+          <div className="mb-4 flex items-center justify-between">
+            <div>
+              <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
+                Needs attention
+              </h2>
+              <p className="mt-1 text-[12px] text-muted">Small nudges, not alarms.</p>
             </div>
-            {upcoming.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-line px-3 py-5 text-center text-[11px] text-faint">
-                Nothing scheduled. Add a pending round with a date and it will appear here.
-              </p>
-            ) : (
-              <div className="space-y-1.5">
-                {upcoming.map(({ round, application }) => (
-                  <Link
-                    key={round.id}
-                    href={`/applications/${application.id}`}
-                    className="group flex items-center gap-3 rounded-xl px-1.5 py-1.5 transition hover:bg-surface-2"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl border border-line bg-surface-2/70">
-                      <span className="font-mono text-[8px] uppercase leading-none text-faint">
-                        {monthShort(round.scheduled_at ?? "")}
-                      </span>
-                      <span className="mt-0.5 font-display text-sm font-normal leading-none text-ink">
-                        {dayOfMonth(round.scheduled_at ?? "")}
-                      </span>
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-xs font-semibold text-ink">
-                        {application.company.name}
-                      </span>
-                      <span className="block truncate text-[10px] text-muted">
-                        {round.label} · {formatDateTime(round.scheduled_at)}
-                      </span>
-                    </span>
-                    <ChevronRight
-                      size={13}
-                      className="shrink-0 text-faint transition group-hover:translate-x-0.5 group-hover:text-muted"
-                    />
-                  </Link>
-                ))}
-              </div>
-            )}
-          </Card>
-
-          <Card className="p-5">
-            <div className="mb-3 flex items-center justify-between">
-              <div>
-                <h2 className="font-display text-base font-normal tracking-[-0.02em] text-ink">
-                  Needs attention
-                </h2>
-                <p className="mt-0.5 text-[11px] text-faint">Small nudges, not alarms.</p>
-              </div>
-              <AlertCircle size={16} className="text-faint" />
+            <AlertCircle size={18} className="text-faint" />
+          </div>
+          {attention.length === 0 ? (
+            <div className="flex items-center gap-2.5 rounded-xl border border-emerald/15 bg-emerald-soft/30 px-4 py-4 text-[13px] text-emerald">
+              <span className="h-2 w-2 rounded-full bg-emerald" />
+              All clear. Nothing is waiting on you.
             </div>
-            {attention.length === 0 ? (
-              <div className="flex items-center gap-2 rounded-xl border border-emerald/15 bg-emerald-soft/30 px-3 py-3 text-[11px] text-emerald">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald" />
-                All clear. Nothing is waiting on you.
-              </div>
-            ) : (
-              <div className="space-y-1.5">
-                {attention.map(({ application, reason }) => (
-                  <Link
-                    key={application.id}
-                    href={`/applications/${application.id}`}
-                    className="group flex items-center gap-3 rounded-xl px-1.5 py-1.5 transition hover:bg-surface-2"
-                  >
-                    <CompanyLogo company={application.company} size={30} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-xs font-semibold text-ink">
-                        {application.company.name}
-                      </span>
-                      <span className="block truncate text-[10px] text-amber">
-                        {reason}
-                      </span>
+          ) : (
+            <div className="space-y-2">
+              {attention.map(({ application, reason }) => (
+                <Link
+                  key={application.id}
+                  href={`/applications/${application.id}`}
+                  className="group flex items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-surface-2"
+                >
+                  <CompanyLogo company={application.company} size={36} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[14px] font-semibold text-ink">
+                      {application.company.name}
                     </span>
-                    <ChevronRight
-                      size={13}
-                      className="shrink-0 text-faint transition group-hover:translate-x-0.5 group-hover:text-muted"
-                    />
-                  </Link>
-                ))}
-              </div>
-            )}
-          </Card>
-        </div>
+                    <span className="mt-0.5 block truncate text-[12px] text-amber">
+                      {reason}
+                    </span>
+                  </span>
+                  <ChevronRight
+                    size={15}
+                    className="shrink-0 text-faint transition group-hover:translate-x-0.5 group-hover:text-muted"
+                  />
+                </Link>
+              ))}
+            </div>
+          )}
+        </Card>
       </div>
 
-      <Card className="mt-4 overflow-hidden">
-        <div className="flex items-center justify-between border-b border-line px-5 py-4">
+      <Card className="mt-6 overflow-hidden">
+        <div className="flex flex-col gap-3 border-b border-line px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-display text-base font-normal tracking-[-0.02em] text-ink">
+            <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
               Recent applications
             </h2>
-            <p className="mt-0.5 text-[11px] text-faint">
+            <p className="mt-1 text-[12px] text-muted">
               The five most recently touched opportunities.
             </p>
           </div>
           <Link
             href="/applications"
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-muted transition hover:text-ink"
+            className="inline-flex items-center gap-1 self-start text-[12.5px] font-semibold text-muted transition hover:text-ink sm:self-auto"
           >
-            All applications <ArrowRight size={12} />
+            All applications <ArrowRight size={13} />
           </Link>
         </div>
         {recent.length === 0 ? (
@@ -376,22 +352,22 @@ export default function DashboardPage() {
                 <Link
                   key={application.id}
                   href={`/applications/${application.id}`}
-                  className="group grid grid-cols-[1fr_auto] items-center gap-3 px-5 py-3.5 transition hover:bg-surface-2/60 sm:grid-cols-[minmax(220px,1.4fr)_minmax(140px,1fr)_auto_auto]"
+                  className="group grid grid-cols-[1fr_auto] items-center gap-3 px-6 py-4 transition hover:bg-surface-2/60 sm:grid-cols-[minmax(240px,1.4fr)_minmax(150px,1fr)_auto_auto]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <CompanyLogo company={application.company} size={34} />
+                    <CompanyLogo company={application.company} size={38} />
                     <div className="min-w-0">
-                      <p className="truncate text-[13px] font-semibold text-ink">
+                      <p className="truncate text-[15px] font-semibold text-ink">
                         {application.company.name}
                       </p>
-                      <p className="truncate text-[10px] text-muted">
+                      <p className="mt-0.5 truncate text-[12px] text-muted">
                         {application.role_title}
                       </p>
                     </div>
                   </div>
                   <div className="hidden min-w-0 sm:block">
-                    <p className="truncate text-[11px] text-muted">{application.source}</p>
-                    <p className="mt-0.5 font-mono text-[9px] text-faint">
+                    <p className="truncate text-[12.5px] text-muted">{application.source}</p>
+                    <p className="mt-0.5 font-mono text-[10px] text-faint">
                       {formatDate(application.applied_on)} · {formatRelativeDays(application.applied_on)}
                     </p>
                   </div>
@@ -406,7 +382,7 @@ export default function DashboardPage() {
                   <div className="flex items-center gap-2">
                     <StatusBadge status={application.status} />
                     <ChevronRight
-                      size={14}
+                      size={16}
                       className="text-faint transition group-hover:translate-x-0.5 group-hover:text-muted"
                     />
                   </div>
@@ -416,16 +392,6 @@ export default function DashboardPage() {
           </div>
         )}
       </Card>
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 text-[10px] text-faint">
-        <span className="inline-flex items-center gap-1.5">
-          <Sparkles size={11} /> Placement workspace for {firstName}
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <Clock3 size={11} />{" "}
-          {mode === "cloud" ? "Cloud sync · Supabase" : "Local preview · Supabase sync comes next"}
-        </span>
-      </div>
 
       <ApplicationFormDialog
         open={addOpen}

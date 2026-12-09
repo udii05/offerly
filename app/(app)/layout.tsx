@@ -9,8 +9,8 @@ import { useData } from "@/lib/store";
 function LoadingScreen() {
   return (
     <div className="min-h-screen bg-bg p-6">
-      <div className="mx-auto flex max-w-[1280px] gap-6">
-        <Skeleton className="hidden h-[calc(100vh-48px)] w-[236px] lg:block" />
+      <div className="mx-auto flex max-w-[1360px] gap-6">
+        <Skeleton className="hidden h-[calc(100vh-48px)] w-[252px] lg:block" />
         <div className="flex-1 space-y-5">
           <Skeleton className="h-10 w-64" />
           <Skeleton className="h-4 w-96 max-w-full" />

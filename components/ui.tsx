@@ -37,7 +37,7 @@ const buttonVariants: Record<ButtonVariant, string> = {
 const buttonSizes: Record<ButtonSize, string> = {
   sm: "h-9 px-3.5 text-xs rounded-full",
   md: "h-11 px-5 text-sm rounded-full",
-  lg: "h-12 px-6 text-sm rounded-full",
+  lg: "h-12 px-6 text-[15px] rounded-full",
   icon: "h-9 w-9 p-0 rounded-full",
 };
 
@@ -119,7 +119,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[9.5px] font-medium uppercase leading-none tracking-[0.06em]",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10.5px] font-medium uppercase leading-none tracking-[0.05em]",
         badgeTones[tone],
         className,
       )}
@@ -143,7 +143,7 @@ export function Label({
     <label
       htmlFor={htmlFor}
       className={cn(
-        "mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-muted",
+        "mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted",
         className,
       )}
     >
@@ -159,7 +159,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "h-10 w-full rounded-xl border border-line bg-surface/80 px-3.5 text-sm text-ink outline-none transition placeholder:text-faint focus:border-blue/50 focus:ring-2 focus:ring-blue/10",
+        "h-11 w-full rounded-xl border border-line bg-surface/80 px-4 text-[15px] text-ink outline-none transition placeholder:text-faint focus:border-sage/50 focus:ring-2 focus:ring-sage/10",
         className,
       )}
       {...props}
@@ -174,7 +174,7 @@ export function Textarea({
   return (
     <textarea
       className={cn(
-        "min-h-24 w-full resize-y rounded-xl border border-line bg-surface/80 px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-faint focus:border-blue/50 focus:ring-2 focus:ring-blue/10",
+        "min-h-28 w-full resize-y rounded-xl border border-line bg-surface/80 px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-faint focus:border-sage/50 focus:ring-2 focus:ring-sage/10",
         className,
       )}
       {...props}
@@ -191,7 +191,7 @@ export function Select({
     <span className="relative block">
       <select
         className={cn(
-          "h-10 w-full appearance-none rounded-xl border border-line bg-surface/80 py-0 pl-3.5 pr-9 text-sm text-ink outline-none transition focus:border-blue/50 focus:ring-2 focus:ring-blue/10",
+          "h-11 w-full appearance-none rounded-xl border border-line bg-surface/80 py-0 pl-4 pr-10 text-[15px] text-ink outline-none transition focus:border-sage/50 focus:ring-2 focus:ring-sage/10",
           className,
         )}
         {...props}
@@ -223,7 +223,7 @@ export function Field({
     <div className={className}>
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
-      {hint ? <p className="mt-1.5 text-[11px] leading-relaxed text-faint">{hint}</p> : null}
+      {hint ? <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{hint}</p> : null}
     </div>
   );
 }
@@ -257,7 +257,7 @@ export function Segmented<T extends string>({
             onClick={() => onChange(option.value)}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full font-semibold transition-all duration-150",
-              size === "sm" ? "h-7 px-3 text-[11px]" : "h-8 px-3.5 text-xs",
+              size === "sm" ? "h-8 px-3 text-[11.5px]" : "h-9 px-4 text-[12.5px]",
               active
                 ? "bg-ink text-bg shadow-sm"
                 : "text-muted hover:text-ink",
@@ -273,7 +273,7 @@ export function Segmented<T extends string>({
             {option.count !== undefined ? (
               <span
                 className={cn(
-                  "rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none",
+                  "rounded-full px-1.5 py-0.5 font-mono text-[10.5px] leading-none",
                   active ? "bg-surface-2 text-muted" : "text-faint",
                 )}
               >
@@ -302,15 +302,15 @@ export function PageHeader({
     <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         {eyebrow ? (
-          <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
+          <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="font-display text-[32px] font-normal leading-[1.02] tracking-[-0.04em] text-ink sm:text-[40px]">
+        <h1 className="font-display text-[36px] font-normal leading-[1.02] tracking-[-0.04em] text-ink sm:text-[44px]">
           {title}
         </h1>
         {description ? (
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{description}</p>
+          <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-muted">{description}</p>
         ) : null}
       </div>
       {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
@@ -343,9 +343,9 @@ export function EmptyState({
           {icon}
         </div>
       ) : null}
-      <p className="font-display text-lg font-normal text-ink">{title}</p>
+      <p className="font-sans text-xl font-extrabold tracking-[-0.02em] text-ink">{title}</p>
       {description ? (
-        <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-muted">{description}</p>
+        <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-muted">{description}</p>
       ) : null}
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
@@ -376,21 +376,21 @@ export function StatCard({
   tone?: BadgeTone;
 }) {
   return (
-    <Card className="p-4 sm:p-5">
+    <Card className="p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
+          <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.05em] text-muted">
             {label}
           </p>
-          <p className="mt-2 font-display text-[34px] font-normal leading-none tracking-[-0.045em] text-ink">
+          <p className="mt-2 font-display text-[42px] font-normal leading-none tracking-[-0.045em] text-ink">
             {value}
           </p>
-          {hint ? <p className="mt-2 text-[11px] text-faint">{hint}</p> : null}
+          {hint ? <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{hint}</p> : null}
         </div>
         {icon ? (
           <span
             className={cn(
-              "flex h-9 w-9 items-center justify-center rounded-full",
+              "flex h-10 w-10 items-center justify-center rounded-full",
               statTones[tone],
             )}
           >

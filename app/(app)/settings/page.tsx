@@ -159,18 +159,18 @@ export default function SettingsPage() {
         description="Profile and a few careful controls for your workspace."
       />
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.75fr)]">
-        <div className="space-y-4">
-          <Card className="p-5 sm:p-6">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(320px,0.75fr)]">
+        <div className="space-y-5">
+          <Card className="p-6 sm:p-7">
             <div className="mb-5 flex items-start justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2">
                   <UserRound size={16} className="text-blue" />
-                  <h2 className="font-display text-lg font-normal tracking-[-0.02em] text-ink">
+                  <h2 className="font-sans text-xl font-extrabold tracking-[-0.02em] text-ink">
                     Profile
                   </h2>
                 </div>
-                <p className="mt-1 text-xs text-muted">
+                <p className="mt-2 text-[13px] leading-relaxed text-muted">
                   Used for the greeting and your workspace.
                 </p>
               </div>
@@ -179,7 +179,7 @@ export default function SettingsPage() {
               </Badge>
             </div>
 
-            <form onSubmit={saveProfile} className="space-y-4">
+            <form onSubmit={saveProfile} className="space-y-5">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Full name">
                   <Input
@@ -230,15 +230,15 @@ export default function SettingsPage() {
             </form>
           </Card>
 
-          <Card className="p-5 sm:p-6">
+          <Card className="p-6 sm:p-7">
             <div className="mb-5">
               <div className="flex items-center gap-2">
                 <Sun size={16} className="text-sage" />
-                <h2 className="font-display text-lg font-normal tracking-[-0.02em] text-ink">
+                <h2 className="font-sans text-xl font-extrabold tracking-[-0.02em] text-ink">
                   Appearance
                 </h2>
               </div>
-              <p className="mt-1 text-xs text-muted">
+              <p className="mt-2 text-[13px] leading-relaxed text-muted">
                 Choose light or dark. The same switch is available throughout the
                 app.
               </p>
@@ -256,7 +256,7 @@ export default function SettingsPage() {
                     type="button"
                     onClick={() => setTheme(option.value)}
                     className={cn(
-                      "flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition",
+                      "flex items-center gap-3 rounded-xl border p-4 text-left transition",
                       active
                         ? "border-sage/30 bg-sage-soft/40"
                         : "border-line bg-surface hover:bg-surface-2",
@@ -273,10 +273,10 @@ export default function SettingsPage() {
                       <Icon size={16} />
                     </span>
                     <span>
-                      <span className="block text-xs font-semibold text-ink">
+                      <span className="block text-[13px] font-semibold text-ink">
                         {option.label}
                       </span>
-                      <span className="block text-[10px] text-faint">
+                      <span className="mt-0.5 block text-[11px] text-muted">
                         {active ? "Current theme" : "Switch theme"}
                       </span>
                     </span>
@@ -286,15 +286,15 @@ export default function SettingsPage() {
             </div>
           </Card>
 
-          <Card className="p-5 sm:p-6">
+          <Card className="p-6 sm:p-7">
             <div className="mb-5">
               <div className="flex items-center gap-2">
                 <Database size={16} className="text-violet" />
-                <h2 className="font-display text-lg font-normal tracking-[-0.02em] text-ink">
+                <h2 className="font-sans text-xl font-extrabold tracking-[-0.02em] text-ink">
                   Data
                 </h2>
               </div>
-              <p className="mt-1 text-xs text-muted">
+              <p className="mt-2 text-[13px] leading-relaxed text-muted">
                 Export or manage the data stored in this browser.
               </p>
             </div>
@@ -302,8 +302,8 @@ export default function SettingsPage() {
             <div className="space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line px-3.5 py-3">
                 <div>
-                  <p className="text-xs font-semibold text-ink">Export CSV</p>
-                  <p className="mt-0.5 text-[10px] text-faint">
+                  <p className="text-[13px] font-semibold text-ink">Export CSV</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-muted">
                     One row per application, with a rounds summary.
                   </p>
                 </div>
@@ -315,8 +315,8 @@ export default function SettingsPage() {
               {mode === "local" ? (
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line px-3.5 py-3">
                   <div>
-                    <p className="text-xs font-semibold text-ink">Reload preview data</p>
-                    <p className="mt-0.5 text-[10px] text-faint">
+                    <p className="text-[13px] font-semibold text-ink">Reload preview data</p>
+                    <p className="mt-1 text-[11px] leading-relaxed text-muted">
                       Replaces this account’s applications with the sample set.
                     </p>
                   </div>
@@ -331,8 +331,8 @@ export default function SettingsPage() {
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald/15 bg-emerald-soft/20 px-3.5 py-3">
                   <div>
-                    <p className="text-xs font-semibold text-emerald">Cloud sync active</p>
-                    <p className="mt-0.5 text-[10px] text-faint">
+                    <p className="text-[13px] font-semibold text-emerald">Cloud sync active</p>
+                    <p className="mt-1 text-[11px] leading-relaxed text-muted">
                       Applications are stored in Supabase and available across your devices.
                     </p>
                   </div>
@@ -344,8 +344,8 @@ export default function SettingsPage() {
 
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red/15 bg-red-soft/20 px-3.5 py-3">
                 <div>
-                  <p className="text-xs font-semibold text-red">Clear my data</p>
-                  <p className="mt-0.5 text-[10px] text-faint">
+                  <p className="text-[13px] font-semibold text-red">Clear my data</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-muted">
                     Removes every application for this account. Companies stay.
                   </p>
                 </div>
@@ -361,15 +361,15 @@ export default function SettingsPage() {
           </Card>
         </div>
 
-        <div className="space-y-4">
-          <Card className="p-5">
+        <div className="space-y-5">
+          <Card className="p-6">
             <div className="flex items-center gap-2">
               <ShieldCheck size={15} className="text-blue" />
-              <h2 className="font-display text-base font-normal tracking-[-0.02em] text-ink">
+              <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
                 Account
               </h2>
             </div>
-            <div className="mt-4 space-y-3 text-[11px]">
+            <div className="mt-5 space-y-3 text-[12px]">
               <div>
                 <p className="text-faint">Email</p>
                 <p className="mt-0.5 break-all font-medium text-ink">
@@ -407,11 +407,11 @@ export default function SettingsPage() {
             </Button>
           </Card>
 
-          <Card className="p-5">
-            <h2 className="font-display text-base font-normal tracking-[-0.02em] text-ink">
+          <Card className="p-6">
+            <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
               {mode === "cloud" ? "About this workspace" : "About this preview"}
             </h2>
-            <p className="mt-2 text-[11px] leading-relaxed text-muted">
+            <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
               {mode === "cloud"
                 ? "This workspace is connected to Supabase Auth and Postgres. Row-level security keeps every account’s applications private, even when accounts share the same database."
                 : "This local preview stores its sample data in your browser. It is intentionally private and self-contained. Add Supabase environment variables to switch to cloud sync."}
@@ -427,12 +427,12 @@ export default function SettingsPage() {
           </Card>
 
           {mode === "local" ? (
-            <div className="rounded-2xl border border-dashed border-line-strong px-4 py-3 text-[10px] leading-relaxed text-faint">
+            <div className="rounded-2xl border border-dashed border-line-strong px-4 py-4 text-[11.5px] leading-relaxed text-muted">
               Tip: reload the preview data if you want to see the full analytics graph
               again after clearing.
             </div>
           ) : (
-              <div className="rounded-2xl border border-emerald/15 bg-emerald-soft/20 px-4 py-3 text-[10px] leading-relaxed text-emerald">
+              <div className="rounded-2xl border border-emerald/15 bg-emerald-soft/20 px-4 py-4 text-[11.5px] leading-relaxed text-emerald">
               Cloud mode is active. Sign in from your devices, and each account
               only ever sees its own applications.
             </div>
@@ -464,7 +464,7 @@ export default function SettingsPage() {
           </>
         }
       >
-        <p className="text-xs leading-relaxed text-muted">
+        <p className="text-[13px] leading-relaxed text-muted">
           {confirmAction === "clear"
             ? "Consider exporting a CSV first if you want a record of the current data."
             : "This is useful for exploring the dashboard and analytics after a clean start."}
@@ -504,7 +504,7 @@ export default function SettingsPage() {
           </>
         }
       >
-        <form id="change-password-form" onSubmit={changePassword} className="space-y-4">
+        <form id="change-password-form" onSubmit={changePassword} className="space-y-5">
           <Field label="New password">
             <Input
               type="password"

@@ -153,16 +153,16 @@ export default function AnalyticsPage() {
         />
       </div>
 
-      <Card className="mt-4 overflow-hidden p-5 sm:p-6">
-        <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+      <Card className="mt-5 overflow-hidden p-6 sm:p-8">
+        <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="font-display text-xl font-normal tracking-[-0.025em] text-ink">
+              <h2 className="font-sans text-[22px] font-extrabold tracking-[-0.025em] text-ink">
                 Placement flow
               </h2>
               <Badge tone="neutral">{scoped.length} applications</Badge>
             </div>
-            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-muted">
+            <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-muted">
               On-campus and off-campus, from applied to offer. Counts are cumulative reach, not a
               strict funnel — an application rejected at the first gate stays in
               Applied and Not offered. Hover any node for the exact definition.
@@ -175,17 +175,17 @@ export default function AnalyticsPage() {
         <PlacementFlow lanes={lanes} variant="full" />
       </Card>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-2">
-        <Card className="p-5">
-          <div className="mb-4 flex items-start justify-between gap-3">
+      <div className="mt-5 grid gap-5 xl:grid-cols-2">
+        <Card className="p-6">
+          <div className="mb-5 flex items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-display text-lg font-normal tracking-[-0.02em] text-ink">
+                <h2 className="font-sans text-xl font-extrabold tracking-[-0.02em] text-ink">
                   Round performance
                 </h2>
                 <InfoTip text="Passed rounds ÷ (passed + failed rounds) for each round type. Pending, cancelled, and not-attended rounds are excluded." />
               </div>
-              <p className="mt-1 text-xs text-muted">
+              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
                 Which round types are actually going your way.
               </p>
             </div>
@@ -194,16 +194,16 @@ export default function AnalyticsPage() {
           <RoundPerformanceChart data={roundPerformance} />
         </Card>
 
-        <Card className="p-5">
-          <div className="mb-4 flex items-start justify-between gap-3">
+        <Card className="p-6">
+          <div className="mb-5 flex items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-display text-lg font-normal tracking-[-0.02em] text-ink">
+                <h2 className="font-sans text-xl font-extrabold tracking-[-0.02em] text-ink">
                   Applications over time
                 </h2>
                 <InfoTip text="Bars are applications per ISO week. The line is the share of that week’s applications that reached at least one interview." />
               </div>
-              <p className="mt-1 text-xs text-muted">
+              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
                 The last 12 weeks, with the weekly interview-rate cohort.
               </p>
             </div>
@@ -213,24 +213,24 @@ export default function AnalyticsPage() {
         </Card>
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)]">
+      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(340px,0.85fr)]">
         <Card className="overflow-hidden">
-          <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+          <div className="flex items-center justify-between gap-3 border-b border-line px-6 py-5">
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-display text-lg font-normal tracking-[-0.02em] text-ink">
+                <h2 className="font-sans text-xl font-extrabold tracking-[-0.02em] text-ink">
                   Source performance
                 </h2>
                 <InfoTip text="Off-campus applications grouped by platform. Heard back counts any response, including a rejection. Interview rate counts reached interviews ÷ applications." />
               </div>
-              <p className="mt-1 text-xs text-muted">
+              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
                 Which platforms are worth your time.
               </p>
             </div>
             <Layers size={16} className="text-faint" />
           </div>
           {sources.length === 0 ? (
-            <div className="p-5">
+            <div className="p-6">
               <EmptyState
                 icon={<Layers size={18} />}
                 title={
@@ -249,30 +249,30 @@ export default function AnalyticsPage() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[520px] text-left">
                 <thead>
-                  <tr className="border-b border-line text-[9px] uppercase tracking-[0.1em] text-faint">
-                    <th className="px-5 py-3 font-semibold">Source</th>
-                    <th className="px-3 py-3 text-right font-semibold">Apps</th>
-                    <th className="px-3 py-3 text-right font-semibold">Heard back</th>
-                    <th className="px-3 py-3 text-right font-semibold">Interview</th>
-                    <th className="px-5 py-3 text-right font-semibold">Offers</th>
+                  <tr className="border-b border-line text-[10.5px] uppercase tracking-[0.08em] text-muted">
+                    <th className="px-6 py-3.5 font-semibold">Source</th>
+                    <th className="px-4 py-3.5 text-right font-semibold">Apps</th>
+                    <th className="px-4 py-3.5 text-right font-semibold">Heard back</th>
+                    <th className="px-4 py-3.5 text-right font-semibold">Interview</th>
+                    <th className="px-6 py-3.5 text-right font-semibold">Offers</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
                   {sources.map((source) => (
-                    <tr key={source.source} className="text-xs">
-                      <td className="px-5 py-2.5 font-medium text-ink">
+                    <tr key={source.source} className="text-[13px]">
+                      <td className="px-6 py-3.5 font-medium text-ink">
                         {source.source}
                       </td>
-                      <td className="px-3 py-2.5 text-right font-mono text-muted">
+                      <td className="px-4 py-3.5 text-right font-mono text-[12px] text-muted">
                         {source.applications}
                       </td>
-                      <td className="px-3 py-2.5 text-right font-mono text-muted">
+                      <td className="px-4 py-3.5 text-right font-mono text-[12px] text-muted">
                         {source.heardBack}
                       </td>
-                      <td className="px-3 py-2.5 text-right font-mono text-muted">
+                      <td className="px-4 py-3.5 text-right font-mono text-[12px] text-muted">
                         {formatPercent(source.interviewRate)}
                       </td>
-                      <td className="px-5 py-2.5 text-right font-mono text-muted">
+                      <td className="px-6 py-3.5 text-right font-mono text-[12px] text-muted">
                         {source.offered}
                       </td>
                     </tr>
@@ -283,19 +283,19 @@ export default function AnalyticsPage() {
           )}
         </Card>
 
-        <Card className="p-5">
+        <Card className="p-6">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="font-display text-lg font-normal tracking-[-0.02em] text-ink">
+              <h2 className="font-sans text-xl font-extrabold tracking-[-0.02em] text-ink">
                 Category comparison
               </h2>
-              <p className="mt-1 text-xs text-muted">
+              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
                 On-campus vs off-campus, for your account only.
               </p>
             </div>
             <InfoTip text="Each card uses the same definitions as the metric row, scoped to that category." />
           </div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {(
               [
                 {

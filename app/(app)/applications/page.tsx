@@ -4,12 +4,10 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  ArrowDownUp,
   BriefcaseBusiness,
   ChevronRight,
   Plus,
   Search,
-  SlidersHorizontal,
 } from "lucide-react";
 import { ApplicationFormDialog } from "@/components/application-form-dialog";
 import { CategorySwitcher } from "@/components/category-switcher";
@@ -86,14 +84,14 @@ export default function ApplicationsPage() {
         title="Applications"
         description="Search, filter, and open any opportunity. The detail page is where the rounds live."
         actions={
-          <Button variant="primary" onClick={() => setAddOpen(true)}>
+          <Button variant="primary" size="lg" onClick={() => setAddOpen(true)}>
             <Plus size={15} />
             Add application
           </Button>
         }
       />
 
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <CategorySwitcher
           counts={{
             all: applications.length,
@@ -102,23 +100,23 @@ export default function ApplicationsPage() {
               .length,
           }}
         />
-        <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-faint">
+        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
           {filtered.length} of {scoped.length} shown
         </p>
       </div>
 
-      <Card className="mb-4 p-3">
-        <div className="grid gap-2 md:grid-cols-[1fr_160px_150px_175px]">
+      <Card className="mb-5 p-4">
+        <div className="grid gap-3 md:grid-cols-[1fr_175px_165px_195px]">
           <div className="relative">
             <Search
-              size={14}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint"
+              size={16}
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-faint"
             />
             <Input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search company, role, or source…"
-              className="pl-9"
+              className="pl-11"
             />
           </div>
           <Select
@@ -169,8 +167,8 @@ export default function ApplicationsPage() {
           }
           action={
             scoped.length === 0 ? (
-              <Button variant="primary" onClick={() => setAddOpen(true)}>
-                <Plus size={14} /> Add application
+              <Button variant="primary" size="lg" onClick={() => setAddOpen(true)}>
+                <Plus size={16} /> Add application
               </Button>
             ) : (
               <Button
@@ -188,7 +186,7 @@ export default function ApplicationsPage() {
         />
       ) : (
         <Card className="overflow-hidden">
-          <div className="hidden grid-cols-[minmax(230px,1.5fr)_minmax(150px,1fr)_130px_120px_150px_24px] items-center gap-3 border-b border-line px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-faint lg:grid">
+          <div className="hidden grid-cols-[minmax(250px,1.5fr)_minmax(160px,1fr)_140px_130px_160px_28px] items-center gap-4 border-b border-line px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted lg:grid">
             <span>Opportunity</span>
             <span>Source</span>
             <span>Applied</span>
@@ -203,13 +201,13 @@ export default function ApplicationsPage() {
                 <Link
                   key={application.id}
                   href={`/applications/${application.id}`}
-                  className="group block px-4 py-3.5 transition hover:bg-surface-2/60 sm:px-5 lg:grid lg:grid-cols-[minmax(230px,1.5fr)_minmax(150px,1fr)_130px_120px_150px_24px] lg:items-center lg:gap-3"
+                  className="group block px-5 py-5 transition hover:bg-surface-2/60 sm:px-6 lg:grid lg:grid-cols-[minmax(250px,1.5fr)_minmax(160px,1fr)_140px_130px_160px_28px] lg:items-center lg:gap-4"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <CompanyLogo company={application.company} size={36} />
+                    <CompanyLogo company={application.company} size={40} />
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <p className="truncate text-[13px] font-semibold text-ink">
+                        <p className="truncate text-[15px] font-semibold text-ink">
                           {application.company.name}
                         </p>
                         <span
@@ -222,7 +220,7 @@ export default function ApplicationsPage() {
                           }}
                         />
                       </div>
-                      <p className="truncate text-[10px] text-muted">
+                      <p className="mt-0.5 truncate text-[12px] text-muted">
                         {application.role_title}
                         {application.location ? ` · ${application.location}` : ""}
                       </p>
@@ -240,17 +238,17 @@ export default function ApplicationsPage() {
                   </div>
 
                   <div className="hidden min-w-0 lg:block">
-                    <p className="truncate text-[11px] text-muted">{application.source}</p>
-                    <p className="mt-0.5 truncate text-[10px] text-faint">
+                    <p className="truncate text-[12.5px] text-muted">{application.source}</p>
+                    <p className="mt-1 truncate text-[11px] text-faint">
                       {application.category === "on_campus" ? "On-campus" : "Off-campus"}
                     </p>
                   </div>
 
                   <div className="hidden lg:block">
-                    <p className="font-mono text-[10px] text-muted">
+                    <p className="font-mono text-[11px] text-muted">
                       {formatDate(application.applied_on)}
                     </p>
-                    <p className="mt-0.5 text-[9px] text-faint">
+                    <p className="mt-1 text-[10px] text-faint">
                       {formatRelativeDays(application.applied_on)}
                     </p>
                   </div>
@@ -271,16 +269,16 @@ export default function ApplicationsPage() {
                     </Badge>
                   </div>
 
-                  <div className="mt-2 flex items-center justify-between gap-2 lg:mt-0 lg:justify-start">
+                  <div className="mt-3 flex items-center justify-between gap-2 lg:mt-0 lg:justify-start">
                     <StatusBadge status={application.status} />
                     <ChevronRight
-                      size={14}
+                      size={16}
                       className="text-faint transition group-hover:translate-x-0.5 group-hover:text-muted lg:hidden"
                     />
                   </div>
 
                   <ChevronRight
-                    size={14}
+                    size={16}
                     className="hidden text-faint transition group-hover:translate-x-0.5 group-hover:text-muted lg:block"
                   />
                 </Link>
@@ -289,12 +287,6 @@ export default function ApplicationsPage() {
           </div>
         </Card>
       )}
-
-      <div className="mt-4 flex items-center gap-2 text-[10px] text-faint">
-        <SlidersHorizontal size={11} />
-        Filters apply to this view. Your data stays in your workspace.
-        <ArrowDownUp size={11} className="ml-auto" />
-      </div>
 
       <ApplicationFormDialog
         open={addOpen}

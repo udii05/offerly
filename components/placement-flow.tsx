@@ -134,7 +134,7 @@ function FlowNode({
         x={node.x + 18}
         y={textY}
         fill="var(--muted)"
-        fontSize={8.5}
+        fontSize={9.5}
         fontWeight={400}
         letterSpacing="0.08em"
         style={{ fontFamily: "var(--font-manrope)", textTransform: "uppercase" }}
@@ -145,7 +145,7 @@ function FlowNode({
         x={node.x + 18}
         y={countY}
         fill="var(--ink)"
-        fontSize={node.outcome ? 17 : 21}
+        fontSize={node.outcome ? 19 : 23}
         fontWeight={400}
         style={{ fontFamily: "var(--font-instrument)" }}
       >
@@ -156,7 +156,7 @@ function FlowNode({
         y={countY}
         textAnchor="end"
         fill="var(--faint)"
-        fontSize={8.5}
+        fontSize={9.5}
         style={{ fontFamily: "var(--font-jetbrains)" }}
       >
         {formatPercent(node.pct)}
@@ -191,13 +191,13 @@ export function PlacementFlow({
           className,
         )}
       >
-        <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-surface text-muted">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-surface text-muted">
           <GitBranch size={18} strokeWidth={1.6} />
         </div>
-        <p className="font-display text-base font-normal text-ink">
+        <p className="font-sans text-lg font-bold text-ink">
           No applications in the flow yet
         </p>
-        <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-muted">
+        <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-muted">
           Add your first application and the pipelines will start drawing
           themselves here.
         </p>
@@ -257,7 +257,7 @@ export function PlacementFlow({
                     x={36}
                     y={laneTop + 12}
                     fill="var(--muted)"
-                    fontSize={9}
+                    fontSize={10}
                     fontWeight={400}
                     letterSpacing="0.12em"
                     style={{ fontFamily: "var(--font-manrope)" }}
@@ -269,7 +269,7 @@ export function PlacementFlow({
                     y={baseline}
                     textAnchor="middle"
                     fill="var(--faint)"
-                    fontSize={11}
+                    fontSize={12}
                     style={{ fontFamily: "var(--font-manrope)" }}
                   >
                     No applications in this pipeline yet.
@@ -298,7 +298,7 @@ export function PlacementFlow({
                     x={36}
                     y={laneTop + 12}
                     fill="var(--muted)"
-                    fontSize={9}
+                    fontSize={10}
                     fontWeight={400}
                     letterSpacing="0.12em"
                     style={{ fontFamily: "var(--font-manrope)" }}
@@ -537,7 +537,7 @@ export function PlacementFlow({
                   x={36}
                   y={laneTop + 12}
                   fill="var(--muted)"
-                  fontSize={9}
+                  fontSize={10}
                   fontWeight={400}
                   letterSpacing="0.12em"
                   style={{ fontFamily: "var(--font-manrope)" }}
