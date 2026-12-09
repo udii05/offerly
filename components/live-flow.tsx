@@ -207,12 +207,12 @@ function NodeBox({ node }: { node: FlowNode }) {
   const labelColor = root
     ? "var(--bg)"
     : offer
-      ? "#0a0a0a"
+      ? "var(--bg)"
       : "var(--muted)";
   const countColor = root
     ? "var(--bg)"
     : offer
-      ? "#0a0a0a"
+      ? "var(--bg)"
       : rejected
         ? "var(--muted)"
         : "var(--ink)";

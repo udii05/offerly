@@ -3,40 +3,40 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #eef3f8;
-  --surface: #fbfdff;
-  --surface-2: #e6edf5;
-  --surface-3: #d9e4ef;
-  --ink: #0b1626;
-  --ink-2: #1b2c42;
-  --muted: #52647a;
-  --faint: #7c8da1;
-  --line: rgba(11, 22, 38, 0.12);
-  --line-strong: rgba(11, 22, 38, 0.22);
-  --blue: #2f6bff;
-  --blue-2: #1f57e8;
-  --blue-soft: rgba(47, 107, 255, 0.13);
-  --violet: #5b6cff;
-  --violet-soft: rgba(91, 108, 255, 0.13);
-  --emerald: #0f9f6e;
-  --emerald-soft: rgba(15, 159, 110, 0.12);
-  --amber: #b7791f;
-  --amber-soft: rgba(183, 121, 31, 0.12);
-  --red: #dc3d43;
-  --red-soft: rgba(220, 61, 67, 0.1);
-  --sky: #0ea5e9;
-  --sky-soft: rgba(14, 165, 233, 0.12);
-  --sage: #b8d98f;
-  --sage-soft: rgba(184, 217, 143, 0.24);
-  --dot: rgba(11, 22, 38, 0.075);
-  --marquee-bg: #0b1626;
-  --marquee-text: #7fa6ff;
-  --panel-accent: #7fa6ff;
-  --panel-accent-2: #a4afff;
-  --panel-accent-3: #58c8f7;
-  --panel-accent-soft: rgba(127, 166, 255, 0.14);
-  --shadow-card: 0 1px 2px rgba(11, 22, 38, 0.03), 0 18px 50px -36px rgba(11, 22, 38, 0.28);
-  --shadow-float: 0 28px 80px -28px rgba(11, 22, 38, 0.28);
+  --bg: #f3f1e9;
+  --surface: #fbfaf6;
+  --surface-2: #ece9df;
+  --surface-3: #e0dccf;
+  --ink: #14160f;
+  --ink-2: #2d3225;
+  --muted: #666b5d;
+  --faint: #8a8f80;
+  --line: rgba(20, 22, 15, 0.12);
+  --line-strong: rgba(20, 22, 15, 0.22);
+  --blue: #14160f;
+  --blue-2: #000000;
+  --blue-soft: rgba(20, 22, 15, 0.08);
+  --violet: #747968;
+  --violet-soft: rgba(20, 22, 15, 0.06);
+  --emerald: var(--sage);
+  --emerald-soft: var(--sage-soft);
+  --amber: #a06a2c;
+  --amber-soft: rgba(160, 106, 44, 0.12);
+  --red: #b3473f;
+  --red-soft: rgba(179, 71, 63, 0.1);
+  --sky: #8a8f80;
+  --sky-soft: rgba(20, 22, 15, 0.05);
+  --sage: #5f7a4a;
+  --sage-soft: rgba(95, 122, 74, 0.14);
+  --dot: rgba(20, 22, 15, 0.08);
+  --marquee-bg: #14160f;
+  --marquee-text: #b8d98f;
+  --panel-accent: #b8d98f;
+  --panel-accent-2: #9dbb6f;
+  --panel-accent-3: #7d9a5f;
+  --panel-accent-soft: rgba(184, 217, 143, 0.16);
+  --shadow-card: 0 1px 2px rgba(20, 22, 15, 0.04), 0 18px 50px -36px rgba(20, 22, 15, 0.25);
+  --shadow-float: 0 28px 80px -28px rgba(20, 22, 15, 0.25);
   --radius: 18px;
 }
 
@@ -56,6 +56,8 @@
   --blue-soft: rgba(255, 255, 255, 0.1);
   --violet: #a3a3a3;
   --violet-soft: rgba(255, 255, 255, 0.08);
+  --sage: #b8d98f;
+  --sage-soft: rgba(184, 217, 143, 0.24);
   --emerald: var(--sage);
   --emerald-soft: var(--sage-soft);
   --amber: #bdbdbd;
@@ -67,10 +69,10 @@
   --dot: rgba(255, 255, 255, 0.06);
   --marquee-bg: #050505;
   --marquee-text: #d4d4d4;
-  --panel-accent: #e5e5e5;
-  --panel-accent-2: #bdbdbd;
-  --panel-accent-3: #8a8a8a;
-  --panel-accent-soft: rgba(255, 255, 255, 0.08);
+  --panel-accent: #b8d98f;
+  --panel-accent-2: #9dbb6f;
+  --panel-accent-3: #7d9a5f;
+  --panel-accent-soft: rgba(184, 217, 143, 0.18);
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.02), 0 24px 60px -40px rgba(0, 0, 0, 0.8);
   --shadow-float: 0 32px 90px -34px rgba(0, 0, 0, 0.82);
 }
@@ -143,13 +145,8 @@ h2 {
 }
 
 ::selection {
-  background: var(--blue);
-  color: #fff;
-}
-
-.dark ::selection {
   background: var(--sage);
-  color: #0a0a0a;
+  color: var(--bg);
 }
 
 button,
@@ -168,12 +165,8 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--sage);
   outline-offset: 3px;
-}
-
-.dark :focus-visible {
-  outline-color: var(--sage);
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator,
@@ -361,14 +354,14 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
 
 .tinted-emerald {
   background:
-    radial-gradient(70% 70% at 20% 20%, rgba(47, 107, 255, 0.24), transparent 70%),
-    radial-gradient(60% 60% at 80% 80%, rgba(91, 108, 255, 0.18), transparent 70%);
+    radial-gradient(70% 70% at 20% 20%, rgba(95, 122, 74, 0.2), transparent 70%),
+    radial-gradient(60% 60% at 80% 80%, rgba(255, 255, 255, 0.1), transparent 70%);
 }
 
 .dark .tinted-emerald {
   background:
-    radial-gradient(70% 70% at 20% 20%, rgba(255, 255, 255, 0.09), transparent 70%),
-    radial-gradient(60% 60% at 80% 80%, rgba(255, 255, 255, 0.05), transparent 70%);
+    radial-gradient(70% 70% at 20% 20%, rgba(184, 217, 143, 0.16), transparent 70%),
+    radial-gradient(60% 60% at 80% 80%, rgba(255, 255, 255, 0.04), transparent 70%);
 }
 
 .chart-tooltip {

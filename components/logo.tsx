@@ -4,7 +4,7 @@ export function LogoMark({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-[10px] bg-sage text-[#0a0a0a] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)]",
+        "relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-[10px] bg-sage text-[var(--bg)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)]",
         className,
       )}
       aria-hidden="true"

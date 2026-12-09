@@ -6,12 +6,15 @@ import {
   FileDown,
   KeyRound,
   LogOut,
+  Moon,
   RotateCcw,
   ShieldCheck,
+  Sun,
   Trash2,
   UserRound,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useTheme } from "next-themes";
 import {
   Badge,
   Button,
@@ -25,6 +28,7 @@ import {
 import { applicationsToCsv } from "@/lib/csv";
 import { useData } from "@/lib/store";
 import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
+import { cn } from "@/lib/utils";
 
 type ConfirmAction = "reset" | "clear" | null;
 
@@ -38,6 +42,8 @@ export default function SettingsPage() {
     signOut,
     mode,
   } = useData();
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const [name, setName] = useState("");
   const [college, setCollege] = useState("");
   const [branch, setBranch] = useState("");
@@ -47,6 +53,8 @@ export default function SettingsPage() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [savingPassword, setSavingPassword] = useState(false);
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!currentUser) return;
@@ -220,6 +228,62 @@ export default function SettingsPage() {
                 </div>
               </div>
             </form>
+          </Card>
+
+          <Card className="p-5 sm:p-6">
+            <div className="mb-5">
+              <div className="flex items-center gap-2">
+                <Sun size={16} className="text-sage" />
+                <h2 className="font-display text-lg font-normal tracking-[-0.02em] text-ink">
+                  Appearance
+                </h2>
+              </div>
+              <p className="mt-1 text-xs text-muted">
+                Choose light or dark. The same switch is available throughout the
+                app.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { value: "light", label: "Light", icon: Sun },
+                { value: "dark", label: "Dark", icon: Moon },
+              ].map((option) => {
+                const Icon = option.icon;
+                const active = mounted && theme === option.value;
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => setTheme(option.value)}
+                    className={cn(
+                      "flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition",
+                      active
+                        ? "border-sage/30 bg-sage-soft/40"
+                        : "border-line bg-surface hover:bg-surface-2",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "flex h-9 w-9 items-center justify-center rounded-xl",
+                        active
+                          ? "bg-sage-soft text-sage"
+                          : "bg-surface-2 text-muted",
+                      )}
+                    >
+                      <Icon size={16} />
+                    </span>
+                    <span>
+                      <span className="block text-xs font-semibold text-ink">
+                        {option.label}
+                      </span>
+                      <span className="block text-[10px] text-faint">
+                        {active ? "Current theme" : "Switch theme"}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </Card>
 
           <Card className="p-5 sm:p-6">

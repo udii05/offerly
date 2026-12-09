@@ -10,6 +10,7 @@ import {
   Settings,
 } from "lucide-react";
 import { Avatar, Badge, Button } from "@/components/ui";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Wordmark } from "@/components/logo";
 import { useData } from "@/lib/store";
 import { cn } from "@/lib/utils";
@@ -67,7 +68,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   />
                   {item.label}
                   {active ? (
-                    <span className="ml-auto h-1.5 w-1.5 rounded-full bg-sage" />
+                    <span className="ml-auto h-1.5 w-1.5 rounded-full bg-current" />
                   ) : null}
                 </Link>
               );
@@ -119,6 +120,12 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <LogOut size={14} />
               </Button>
             </div>
+            <div className="mt-2 flex items-center justify-between border-t border-line pt-1.5">
+              <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-faint">
+                Theme
+              </span>
+              <ThemeToggle />
+            </div>
           </div>
         </div>
       </aside>
@@ -129,6 +136,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Wordmark />
           </Link>
           <div className="flex items-center gap-1">
+            <ThemeToggle />
             <Button
               variant="ghost"
               size="icon"

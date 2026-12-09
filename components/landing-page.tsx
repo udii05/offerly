@@ -10,6 +10,7 @@ import {
   Check,
 } from "lucide-react";
 import { LiveFlow } from "@/components/live-flow";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Wordmark } from "@/components/logo";
 import { useData } from "@/lib/store";
 import type { FlowLane } from "@/lib/types";
@@ -154,12 +155,12 @@ function SeasonCanvas() {
   return (
     <div className="mx-auto mt-14 max-w-[1120px]">
       <div className="overflow-hidden rounded-[22px] border border-line bg-surface shadow-card">
-        <div className="flex items-center justify-between gap-4 bg-[#1746c7] px-5 py-3 text-white dark:border-b dark:border-white/10 dark:bg-[#141414]">
-          <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em]">
-            <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
+        <div className="flex items-center justify-between gap-4 border-b border-line bg-surface-2/80 px-5 py-3 text-ink">
+          <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-sage" />
             Season canvas
           </div>
-          <span className="rounded-full border border-white/20 px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-white/60">
+          <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-faint">
             Preview
           </span>
         </div>
@@ -294,7 +295,8 @@ export function LandingPage() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
             <Link
               href={openHref}
               className="group inline-flex items-center gap-1.5 text-[12px] font-extrabold text-ink"
@@ -311,7 +313,7 @@ export function LandingPage() {
 
       <main>
         <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(48%_48%_at_50%_0%,rgba(47,107,255,0.13),transparent_70%)] dark:bg-[radial-gradient(48%_48%_at_50%_0%,rgba(255,255,255,0.06),transparent_70%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(48%_48%_at_50%_0%,rgba(95,122,74,0.14),transparent_70%)] dark:bg-[radial-gradient(48%_48%_at_50%_0%,rgba(184,217,143,0.09),transparent_70%)]" />
           <div className="relative mx-auto max-w-[1180px] px-5 pb-16 pt-16 sm:px-8 sm:pt-24">
             <div className="mx-auto max-w-[940px] text-center">
               <div className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
@@ -521,9 +523,9 @@ export function LandingPage() {
 
         <section
           id="flow"
-          className="scroll-mt-20 relative overflow-hidden bg-[#080808]"
+          className="scroll-mt-20 relative overflow-hidden bg-surface-2/60 dark:bg-[#080808]"
         >
-          <div className="login-grid absolute inset-0 opacity-15" />
+          <div className="login-grid absolute inset-0 opacity-0 dark:opacity-15" />
           <div className="relative mx-auto max-w-[1180px] px-5 py-16 sm:px-8 sm:py-20">
             <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div className="max-w-[620px]">

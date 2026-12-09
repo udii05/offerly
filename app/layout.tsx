@@ -3,6 +3,7 @@ import { Instrument_Serif, JetBrains_Mono, Manrope } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 import { CategoryProvider } from "@/components/category-provider";
+import { ThemeProvider } from "@/components/theme-provider";
 import { DataProvider } from "@/lib/store";
 
 const instrument = Instrument_Serif({
@@ -33,18 +34,23 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f1e9" },
+    { media: "(prefers-color-scheme: dark)", color: "#050505" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${instrument.variable} ${manrope.variable} ${jetbrains.variable} dark h-full`}
+      suppressHydrationWarning
+      className={`${instrument.variable} ${manrope.variable} ${jetbrains.variable} h-full`}
     >
       <body className="min-h-full bg-bg font-sans text-ink antialiased">
-        <DataProvider>
-          <CategoryProvider>
+        <ThemeProvider>
+          <DataProvider>
+            <CategoryProvider>
             {children}
             <Toaster
               position="top-right"
@@ -59,8 +65,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 },
               }}
             />
-          </CategoryProvider>
-        </DataProvider>
+            </CategoryProvider>
+          </DataProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

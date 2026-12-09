@@ -31,9 +31,11 @@ Offerly is designed around the questions that actually matter:
 - **Analytics with definitions.** Interview call rate, offer rate, offer acceptance, shortlist rate, heard-back rate, round pass rates, weekly activity, and source performance.
 - **Company directory.** 211 seeded companies with logos, plus custom companies with automatic logo lookup and monogram fallback.
 - **CSV export.** A clean per-account export with a rounds summary.
-- **Dark theme with a sage accent.** Black and charcoal surfaces, white text, grey structure, and a restrained sage accent. No light mode.
+- **Light and dark themes with a single sage accent.** Warm ivory and ink in light mode; black and charcoal in dark mode. The same sun/moon switch is available throughout.
 
 ## Screenshots
+
+### Dark theme
 
 ![Offerly dashboard](docs/screenshots/dashboard.png)
 
@@ -48,6 +50,12 @@ Offerly is designed around the questions that actually matter:
 ### Sign-in
 
 ![Offerly sign-in](docs/screenshots/login.png)
+
+### Light theme
+
+| Landing | Dashboard |
+| --- | --- |
+| ![Offerly light landing](docs/screenshots/landing-light.png) | ![Offerly light dashboard](docs/screenshots/dashboard-light.png) |
 
 ## Tech stack
 
@@ -199,8 +207,9 @@ Production: [https://offerly-app.vercel.app](https://offerly-app.vercel.app)
 
 ## Design notes
 
-- Dark theme throughout: black and charcoal surfaces, white text, grey structure, dot-grid background, hairline borders, and editorial serif headlines.
-- A single sage accent is used sparingly: the logo mark, the hero emphasis, live-flow motion, offers, and positive states.
+- Light mode: warm ivory paper, dark ink, deep sage, dot-grid background, hairline borders, and editorial serif headlines.
+- Dark mode: black and charcoal surfaces, white text, bright sage, and the same layout and switch.
+- A single sage accent is used sparingly in both themes: logo mark, hero emphasis, live-flow motion, offers, and positive states.
 - Instrument Serif for display, Manrope for UI, JetBrains Mono for labels and metadata.
 - The placement flow is a custom SVG. Stage counts are cumulative reach, not a strict funnel, so an application rejected at the first gate remains in Applied and Not offered without pretending it reached an interview.
 - Interview call rate counts screening, technical, managerial, and HR rounds. OAs and group discussions do not count.
