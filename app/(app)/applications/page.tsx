@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -37,13 +37,42 @@ type SortKey = "updated" | "applied" | "company" | "stage";
 
 export default function ApplicationsPage() {
   const router = useRouter();
-  const { applications } = useData();
+  const { applications, hydrated } = useData();
   const { category } = useCategory();
   const [addOpen, setAddOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<ApplicationStatus | "all">("all");
   const [source, setSource] = useState("all");
   const [sort, setSort] = useState<SortKey>("applied");
+  const SCROLL_KEY = "offerly.applications.scroll";
+
+  useEffect(() => {
+    let frame = 0;
+    const saveScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        sessionStorage.setItem(SCROLL_KEY, String(window.scrollY));
+      });
+    };
+    window.addEventListener("scroll", saveScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", saveScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const saved = sessionStorage.getItem(SCROLL_KEY);
+    if (!saved) return;
+    const top = Number(saved);
+    if (!Number.isFinite(top)) return;
+    const timer = window.setTimeout(() => {
+      window.scrollTo({ top, left: 0, behavior: "instant" });
+      sessionStorage.removeItem(SCROLL_KEY);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [hydrated, applications.length]);
 
   const scoped = useMemo(
     () => filterApplications(applications, category),
