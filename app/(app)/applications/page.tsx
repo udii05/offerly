@@ -43,7 +43,7 @@ export default function ApplicationsPage() {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<ApplicationStatus | "all">("all");
   const [source, setSource] = useState("all");
-  const [sort, setSort] = useState<SortKey>("updated");
+  const [sort, setSort] = useState<SortKey>("applied");
 
   const scoped = useMemo(
     () => filterApplications(applications, category),
@@ -70,7 +70,12 @@ export default function ApplicationsPage() {
 
     return [...rows].sort((a, b) => {
       if (sort === "company") return a.company.name.localeCompare(b.company.name);
-      if (sort === "applied") return b.applied_on.localeCompare(a.applied_on);
+      if (sort === "applied") {
+        return (
+          b.applied_on.localeCompare(a.applied_on) ||
+          b.updated_at.localeCompare(a.updated_at)
+        );
+      }
       if (sort === "stage") {
         return (
           applicationStage(b, b.rounds) - applicationStage(a, a.rounds) ||
