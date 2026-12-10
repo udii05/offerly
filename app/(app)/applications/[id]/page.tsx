@@ -43,7 +43,7 @@ import {
   stageLabel,
   STATUS_LABELS,
 } from "@/lib/stages";
-import { formatDate, formatRelativeDays } from "@/lib/format";
+import { formatDate, formatInrPackage, formatRelativeDays } from "@/lib/format";
 import { useData } from "@/lib/store";
 import type { ApplicationStatus, Round } from "@/lib/types";
 
@@ -486,7 +486,7 @@ export default function ApplicationDetailPage() {
                     <Banknote size={12} className="text-faint" /> Package
                   </span>
                   <span className="text-right font-medium text-ink">
-                    {application.package}
+                    {formatInrPackage(application.package)}
                   </span>
                 </div>
               ) : null}

@@ -12,7 +12,7 @@ import {
   Select,
   Textarea,
 } from "@/components/ui";
-import { todayISO } from "@/lib/format";
+import { formatInrPackage, todayISO } from "@/lib/format";
 import { useData } from "@/lib/store";
 import type {
   ApplicationWithRounds,
@@ -73,7 +73,7 @@ export function ApplicationFormDialog({
       setSource(initial.source);
       setSourceUrl(initial.source_url ?? "");
       setAppliedOn(initial.applied_on);
-      setPkg(initial.package ?? "");
+      setPkg(formatInrPackage(initial.package));
       setLocation(initial.location ?? "");
       setEmploymentType(initial.employment_type ?? "Full-time");
       setWorkMode(initial.work_mode ?? "Onsite");
@@ -135,7 +135,7 @@ export function ApplicationFormDialog({
           source,
           source_url: sourceUrl || null,
           applied_on: appliedOn,
-          package: pkg || null,
+          package: pkg.trim() ? formatInrPackage(pkg) : null,
           location: location || null,
           employment_type: employmentType || null,
           work_mode: workMode || null,
@@ -151,7 +151,7 @@ export function ApplicationFormDialog({
           source,
           source_url: sourceUrl || null,
           applied_on: appliedOn,
-          package: pkg || null,
+          package: pkg.trim() ? formatInrPackage(pkg) : null,
           location: location || null,
           employment_type: employmentType || null,
           work_mode: workMode || null,
@@ -254,11 +254,12 @@ export function ApplicationFormDialog({
               onChange={(event) => setAppliedOn(event.target.value)}
             />
           </Field>
-          <Field label="Package / stipend" hint="Free text — e.g. ₹12 LPA, ₹50k/month">
+          <Field label="Package / stipend (INR)" hint="Just type 10 LPA or 50k/month — ₹ is added automatically.">
             <Input
               value={pkg}
               onChange={(event) => setPkg(event.target.value)}
-              placeholder="₹12 LPA"
+              onBlur={() => setPkg(formatInrPackage(pkg))}
+              placeholder="10 LPA"
             />
           </Field>
         </div>

@@ -1,3 +1,4 @@
+import { formatInrPackage } from "@/lib/format";
 import { applicationStage, stageLabel } from "@/lib/stages";
 import type { ApplicationWithRounds } from "@/lib/types";
 
@@ -41,7 +42,7 @@ export function applicationsToCsv(applications: ApplicationWithRounds[]) {
     stageLabel(applicationStage(application, application.rounds)),
     roundsSummary(application),
     application.location ?? "",
-    application.package ?? "",
+    formatInrPackage(application.package),
     application.notes ?? "",
   ]);
 

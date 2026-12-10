@@ -46,6 +46,14 @@ export function formatTime(value: string | Date | null | undefined) {
   }).format(date);
 }
 
+export function formatInrPackage(value: string | null | undefined) {
+  if (!value) return "";
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  const amount = trimmed.replace(/^(?:₹|rs\.?|inr)\s*/i, "").trim();
+  if (!amount) return "";
+  return `₹${amount}`;
+}
 export function formatPercent(value: number | null | undefined) {
   if (value === null || value === undefined || Number.isNaN(value)) return "—";
   return `${Math.round(value * 100)}%`;
