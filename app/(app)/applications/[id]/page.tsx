@@ -107,6 +107,7 @@ export default function ApplicationDetailPage() {
   const stage = applicationStage(application, application.rounds);
   const interview = hasReachedInterview(application.rounds);
   const gate = canAddRounds(application, application.rounds);
+  const notShortlisted = application.status === "not_shortlisted";
   const shortlist = application.rounds.find((round) => round.type === "shortlisting");
   const shortlistValue =
     shortlist?.outcome === "passed"
@@ -169,7 +170,7 @@ export default function ApplicationDetailPage() {
               <h1 className="font-display text-[27px] font-normal leading-tight tracking-[-0.035em] text-ink">
                 {application.company.name}
               </h1>
-              <StatusBadge status={application.status} />
+              {notShortlisted ? null : <StatusBadge status={application.status} />}
             </div>
             <p className="mt-1 text-sm text-muted">{application.role_title}</p>
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
@@ -194,23 +195,41 @@ export default function ApplicationDetailPage() {
           <Button variant="secondary" onClick={() => setEditOpen(true)}>
             <Pencil size={14} /> Edit details
           </Button>
-          <Button
-            variant="primary"
-            onClick={() => {
-              setEditingRound(null);
-              setRoundOpen(true);
-            }}
-            disabled={!gate.ok}
-            title={!gate.ok ? gate.reason : undefined}
-          >
-            <Plus size={14} /> Add round
-          </Button>
+          {notShortlisted ? null : (
+            <Button
+              variant="primary"
+              onClick={() => {
+                setEditingRound(null);
+                setRoundOpen(true);
+              }}
+              disabled={!gate.ok}
+              title={!gate.ok ? gate.reason : undefined}
+            >
+              <Plus size={14} /> Add round
+            </Button>
+          )}
         </div>
       </div>
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(320px,0.8fr)]">
         <div className="space-y-4">
-          {application.category === "on_campus" ? (
+          {notShortlisted ? (
+            <Card className="flex flex-wrap items-center justify-between gap-3 p-5">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-red-soft text-red">
+                  <XCircle size={17} />
+                </span>
+                <p className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
+                  Not shortlisted
+                </p>
+              </div>
+              {shortlist?.completed_at ? (
+                <p className="font-mono text-[11px] text-muted">
+                  {formatDate(shortlist.completed_at)}
+                </p>
+              ) : null}
+            </Card>
+          ) : application.category === "on_campus" ? (
             <Card className="p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -276,7 +295,7 @@ export default function ApplicationDetailPage() {
             </Card>
           ) : null}
 
-          <Card className="overflow-hidden">
+          <Card className={notShortlisted ? "hidden" : "overflow-hidden"}>
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
               <div>
                 <div className="flex items-center gap-2">
@@ -333,7 +352,7 @@ export default function ApplicationDetailPage() {
                   onDelete={(round) => setDeleteRoundTarget(round)}
                 />
               )}
-              {!gate.ok ? (
+              {!gate.ok && !notShortlisted ? (
                 <p className="mt-5 rounded-xl border border-amber/15 bg-amber-soft/30 px-4 py-3 text-[12.5px] leading-relaxed text-amber">
                   {gate.reason}
                 </p>
@@ -343,32 +362,34 @@ export default function ApplicationDetailPage() {
         </div>
 
         <div className="space-y-4">
-          <Card className="p-6">
-            <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
-              Status
-            </h2>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
-              Move the application to its current real-world state.
-            </p>
-            <div className="mt-3">
-              <Select
-                value={application.status}
-                onChange={(event) => {
-                  void handleStatus(event.target.value as ApplicationStatus);
-                }}
-                aria-label="Application status"
-              >
-                {statusOptions.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            <div className="mt-3">
-              <StatusBadge status={application.status} />
-            </div>
-          </Card>
+          {notShortlisted ? null : (
+            <Card className="p-6">
+              <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
+                Status
+              </h2>
+              <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
+                Move the application to its current real-world state.
+              </p>
+              <div className="mt-3">
+                <Select
+                  value={application.status}
+                  onChange={(event) => {
+                    void handleStatus(event.target.value as ApplicationStatus);
+                  }}
+                  aria-label="Application status"
+                >
+                  {statusOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+              <div className="mt-3">
+                <StatusBadge status={application.status} />
+              </div>
+            </Card>
+          )}
 
           <Card className="p-6">
             <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
