@@ -12,7 +12,6 @@ import {
 import { ApplicationFormDialog } from "@/components/application-form-dialog";
 import { CategorySwitcher } from "@/components/category-switcher";
 import { CompanyLogo } from "@/components/company-logo";
-import { StatusBadge } from "@/components/status-badge";
 import {
   Badge,
   Button,
@@ -24,7 +23,12 @@ import {
 } from "@/components/ui";
 import { filterApplications } from "@/lib/analytics";
 import { formatDate, formatRelativeDays } from "@/lib/format";
-import { applicationStage, stageLabel, STATUS_LABELS } from "@/lib/stages";
+import {
+  applicationDisplayStatus,
+  applicationStage,
+  stageLabel,
+  STATUS_LABELS,
+} from "@/lib/stages";
 import { useData } from "@/lib/store";
 import { useCategory } from "@/components/category-provider";
 import type { ApplicationStatus } from "@/lib/types";
@@ -181,7 +185,7 @@ export default function ApplicationsPage() {
         />
       ) : (
         <Card className="overflow-hidden">
-          <div className="hidden grid-cols-[minmax(250px,1.5fr)_minmax(160px,1fr)_140px_130px_160px_28px] items-center gap-4 border-b border-line px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted lg:grid">
+          <div className="hidden grid-cols-[minmax(250px,1.5fr)_minmax(160px,1fr)_140px_125px_190px_28px] items-center gap-4 border-b border-line px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted lg:grid">
             <span>Opportunity</span>
             <span>Source</span>
             <span>Applied</span>
@@ -192,11 +196,15 @@ export default function ApplicationsPage() {
           <div className="divide-y divide-line">
             {filtered.map((application) => {
               const stage = applicationStage(application, application.rounds);
+              const displayStatus = applicationDisplayStatus(
+                application,
+                application.rounds,
+              );
               return (
                 <Link
                   key={application.id}
                   href={`/applications/${application.id}`}
-                  className="group block px-5 py-5 transition hover:bg-surface-2/60 sm:px-6 lg:grid lg:grid-cols-[minmax(250px,1.5fr)_minmax(160px,1fr)_140px_130px_160px_28px] lg:items-center lg:gap-4"
+                  className="group block px-5 py-5 transition hover:bg-surface-2/60 sm:px-6 lg:grid lg:grid-cols-[minmax(250px,1.5fr)_minmax(160px,1fr)_140px_125px_190px_28px] lg:items-center lg:gap-4"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <CompanyLogo company={application.company} size={40} />
@@ -238,23 +246,15 @@ export default function ApplicationsPage() {
                   </div>
 
                   <div className="hidden lg:block">
-                    <Badge
-                      tone={
-                        stage >= 5
-                          ? "emerald"
-                          : stage >= 3
-                            ? "amber"
-                            : stage >= 1
-                              ? "violet"
-                              : "neutral"
-                      }
-                    >
+                    <Badge tone={stage >= 5 ? "emerald" : "neutral"}>
                       {stageLabel(stage)}
                     </Badge>
                   </div>
 
                   <div className="mt-3 flex items-center justify-between gap-2 lg:mt-0 lg:justify-start">
-                    <StatusBadge status={application.status} />
+                    <Badge tone={displayStatus.tone} dot>
+                      {displayStatus.label}
+                    </Badge>
                     <ChevronRight
                       size={16}
                       className="text-faint transition group-hover:translate-x-0.5 group-hover:text-muted lg:hidden"

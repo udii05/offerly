@@ -140,6 +140,62 @@ export function applicationStage(
   return stage;
 }
 
+export type ApplicationDisplayTone = "neutral" | "emerald" | "amber" | "red";
+
+export function failedRoundLabel(round: Pick<Round, "type">) {
+  switch (round.type) {
+    case "online_assessment":
+      return "Online assessment failed";
+    case "screening_call":
+      return "Screening failed";
+    case "technical_interview":
+    case "hr_interview":
+    case "managerial_interview":
+      return "Interview failed";
+    case "group_discussion":
+      return "Group discussion failed";
+    default:
+      return "Round failed";
+  }
+}
+
+export function applicationDisplayStatus(
+  application: Pick<Application, "status">,
+  rounds: Round[],
+): { label: string; tone: ApplicationDisplayTone; failed: boolean } {
+  const shortlist = rounds.find((round) => round.type === "shortlisting");
+  if (application.status === "not_shortlisted" || shortlist?.outcome === "failed") {
+    return { label: "Not shortlisted", tone: "red", failed: true };
+  }
+
+  if (application.status === "offer" || application.status === "offer_accepted") {
+    return { label: STATUS_LABELS[application.status], tone: "emerald", failed: false };
+  }
+
+  if (application.status === "offer_declined") {
+    return { label: "Offer declined", tone: "neutral", failed: false };
+  }
+
+  const failed = rounds
+    .filter((round) => round.type !== "shortlisting" && round.outcome === "failed")
+    .sort((a, b) => a.sequence - b.sequence)[0];
+
+  if (failed) {
+    return { label: failedRoundLabel(failed), tone: "red", failed: true };
+  }
+
+  if (application.status === "rejected") {
+    return { label: "Rejected", tone: "red", failed: true };
+  }
+  if (application.status === "withdrawn") {
+    return { label: "Withdrawn", tone: "neutral", failed: true };
+  }
+  if (application.status === "no_response") {
+    return { label: "No response", tone: "neutral", failed: true };
+  }
+
+  return { label: "In progress", tone: "amber", failed: false };
+}
 export function stageLabel(stage: number) {
   return STAGE_LABELS[Math.max(0, Math.min(5, stage))];
 }
@@ -156,6 +212,15 @@ export function canAddRounds(
     !rounds.some((round) => round.type === "shortlisting" && round.outcome === "passed")
   ) {
     return { ok: false, reason: "Pass the shortlist before adding rounds." };
+  }
+  const failed = rounds.find(
+    (round) => round.type !== "shortlisting" && round.outcome === "failed",
+  );
+  if (failed) {
+    return {
+      ok: false,
+      reason: `${failedRoundLabel(failed)} — no further rounds can be added.`,
+    };
   }
   return { ok: true };
 }

@@ -36,6 +36,7 @@ import {
   Select,
 } from "@/components/ui";
 import {
+  applicationDisplayStatus,
   applicationStage,
   canAddRounds,
   hasReachedInterview,
@@ -107,7 +108,11 @@ export default function ApplicationDetailPage() {
   const stage = applicationStage(application, application.rounds);
   const interview = hasReachedInterview(application.rounds);
   const gate = canAddRounds(application, application.rounds);
+  const displayStatus = applicationDisplayStatus(application, application.rounds);
   const notShortlisted = application.status === "not_shortlisted";
+  const hasFailedRound = application.rounds.some(
+    (round) => round.type !== "shortlisting" && round.outcome === "failed",
+  );
   const shortlist = application.rounds.find((round) => round.type === "shortlisting");
   const shortlistValue =
     shortlist?.outcome === "passed"
@@ -170,7 +175,11 @@ export default function ApplicationDetailPage() {
               <h1 className="font-display text-[27px] font-normal leading-tight tracking-[-0.035em] text-ink">
                 {application.company.name}
               </h1>
-              {notShortlisted ? null : <StatusBadge status={application.status} />}
+              {notShortlisted ? null : (
+                <Badge tone={displayStatus.tone} dot>
+                  {displayStatus.label}
+                </Badge>
+              )}
             </div>
             <p className="mt-1 text-sm text-muted">{application.role_title}</p>
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5">

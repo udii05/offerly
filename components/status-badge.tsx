@@ -6,13 +6,13 @@ const TONES: Record<
   ApplicationStatus,
   "neutral" | "emerald" | "violet" | "amber" | "red" | "blue"
 > = {
-  active: "blue",
+  active: "amber",
   offer: "emerald",
   offer_accepted: "emerald",
-  offer_declined: "amber",
+  offer_declined: "neutral",
   rejected: "red",
   withdrawn: "neutral",
-  no_response: "amber",
+  no_response: "neutral",
   not_shortlisted: "red",
 };
 

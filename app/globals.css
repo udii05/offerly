@@ -60,10 +60,10 @@
   --sage-soft: rgba(184, 217, 143, 0.24);
   --emerald: var(--sage);
   --emerald-soft: var(--sage-soft);
-  --amber: #bdbdbd;
-  --amber-soft: rgba(255, 255, 255, 0.07);
-  --red: #d4d4d4;
-  --red-soft: rgba(255, 255, 255, 0.07);
+  --amber: #e8c15a;
+  --amber-soft: rgba(232, 193, 90, 0.14);
+  --red: #f08a82;
+  --red-soft: rgba(240, 138, 130, 0.14);
   --sky: #c4c4c4;
   --sky-soft: rgba(255, 255, 255, 0.08);
   --dot: rgba(255, 255, 255, 0.06);

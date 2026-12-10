@@ -20,7 +20,6 @@ import { ApplicationFormDialog } from "@/components/application-form-dialog";
 import { CategorySwitcher } from "@/components/category-switcher";
 import { CompanyLogo } from "@/components/company-logo";
 import { PlacementFlow } from "@/components/placement-flow";
-import { StatusBadge } from "@/components/status-badge";
 import {
   Badge,
   Button,
@@ -44,7 +43,7 @@ import {
   monthShort,
   dayOfMonth,
 } from "@/lib/format";
-import { applicationStage } from "@/lib/stages";
+import { applicationDisplayStatus } from "@/lib/stages";
 import { useData } from "@/lib/store";
 import { useCategory } from "@/components/category-provider";
 import type { AttentionItem, UpcomingRound } from "@/lib/types";
@@ -300,7 +299,10 @@ export default function DashboardPage() {
         ) : (
           <div className="divide-y divide-line">
             {recent.map((application) => {
-              const stage = applicationStage(application, application.rounds);
+              const displayStatus = applicationDisplayStatus(
+                application,
+                application.rounds,
+              );
               return (
                 <Link
                   key={application.id}
@@ -327,7 +329,9 @@ export default function DashboardPage() {
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <StatusBadge status={application.status} />
+                    <Badge tone={displayStatus.tone} dot>
+                      {displayStatus.label}
+                    </Badge>
                     <ChevronRight
                       size={16}
                       className="text-faint transition group-hover:translate-x-0.5 group-hover:text-muted"
