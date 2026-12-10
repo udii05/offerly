@@ -4,8 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Building2, Check, Plus, Search } from "lucide-react";
 import { toast } from "sonner";
 import { CompanyLogo } from "@/components/company-logo";
-import { Button, Input, Label } from "@/components/ui";
-import { domainFromUrl } from "@/lib/companies";
+import { Input } from "@/components/ui";
 import type { Company, CompanyCreateInput } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -27,8 +26,6 @@ export function CompanyCombobox({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState(selected?.name ?? "");
   const [adding, setAdding] = useState(false);
-  const [newDomain, setNewDomain] = useState("");
-  const [newIndustry, setNewIndustry] = useState("");
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -39,7 +36,6 @@ export function CompanyCombobox({
     function onPointerDown(event: PointerEvent) {
       if (!wrapperRef.current?.contains(event.target as Node)) {
         setOpen(false);
-        setAdding(false);
       }
     }
     document.addEventListener("pointerdown", onPointerDown);
@@ -48,14 +44,14 @@ export function CompanyCombobox({
 
   const matches = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    if (!needle) return companies.slice(0, 7);
+    if (!needle) return companies;
     return companies
       .filter(
         (company) =>
           company.name.toLowerCase().includes(needle) ||
           (company.domain ?? "").toLowerCase().includes(needle),
       )
-      .slice(0, 7);
+      .slice(0, 8);
   }, [companies, query]);
 
   const exactMatch = companies.some(
@@ -66,7 +62,6 @@ export function CompanyCombobox({
     onChange(company);
     setQuery(company.name);
     setOpen(false);
-    setAdding(false);
   }
 
   async function addCompany() {
@@ -75,18 +70,29 @@ export function CompanyCombobox({
       toast.error("Type a company name first.");
       return;
     }
+
+    setAdding(true);
     try {
-      const company = await onCreate({
-        name,
-        domain: domainFromUrl(newDomain) ?? (newDomain.trim() || null),
-        industry: newIndustry.trim() || null,
-      });
+      let domain: string | null = null;
+      try {
+        const lookup = await fetch(
+          `/api/company-lookup?name=${encodeURIComponent(name)}`,
+        );
+        if (lookup.ok) {
+          const data = (await lookup.json()) as { domain?: string | null };
+          domain = data.domain ?? null;
+        }
+      } catch {
+        // The company is still added; the logo falls back to a monogram.
+      }
+
+      const company = await onCreate({ name, domain });
       selectCompany(company);
-      toast.success(`${company.name} added to the directory.`);
-      setNewDomain("");
-      setNewIndustry("");
+      toast.success(`${company.name} added.`);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Could not add company.");
+    } finally {
+      setAdding(false);
     }
   }
 
@@ -102,11 +108,10 @@ export function CompanyCombobox({
           onChange={(event) => {
             setQuery(event.target.value);
             setOpen(true);
-            setAdding(false);
             if (selected) onChange(null);
           }}
           onFocus={() => setOpen(true)}
-          placeholder="Search a company…"
+          placeholder="Search companies"
           className="pl-9 pr-9"
           aria-expanded={open}
           aria-haspopup="listbox"
@@ -127,90 +132,50 @@ export function CompanyCombobox({
 
       {open ? (
         <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-xl border border-line bg-surface shadow-float">
-          {adding ? (
-            <div className="space-y-3 p-3">
-              <div>
-                <Label>Company name</Label>
-                <Input value={query} onChange={(event) => setQuery(event.target.value)} />
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <Label>Website</Label>
-                  <Input
-                    value={newDomain}
-                    onChange={(event) => setNewDomain(event.target.value)}
-                    placeholder="zoho.com"
-                  />
-                </div>
-                <div>
-                  <Label>Industry</Label>
-                  <Input
-                    value={newIndustry}
-                    onChange={(event) => setNewIndustry(event.target.value)}
-                    placeholder="SaaS"
-                  />
-                </div>
-              </div>
-              <div className="flex justify-end gap-2">
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => setAdding(false)}
-                >
-                  Cancel
-                </Button>
-                <Button size="sm" variant="primary" onClick={addCompany}>
-                  Add company
-                </Button>
-              </div>
-            </div>
-          ) : (
-            <>
-              <div className="max-h-64 overflow-y-auto p-1.5">
-                {matches.map((company) => (
-                  <button
-                    key={company.id}
-                    type="button"
-                    onClick={() => selectCompany(company)}
-                    className={cn(
-                      "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition hover:bg-surface-2",
-                      company.id === value && "bg-surface-2",
-                    )}
-                    role="option"
-                    aria-selected={company.id === value}
-                  >
-                    <CompanyLogo company={company} size={28} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-xs font-medium text-ink">
-                        {company.name}
-                      </span>
-                      <span className="block truncate font-mono text-[9px] text-faint">
-                        {company.domain ?? "No website"}
-                      </span>
-                    </span>
-                    {company.id === value ? (
-                      <Check size={13} className="text-blue" />
-                    ) : null}
-                  </button>
-                ))}
-                {matches.length === 0 ? (
-                  <p className="px-2.5 py-3 text-xs text-muted">
-                    No company matches “{query}”.
-                  </p>
+          <div className="max-h-64 overflow-y-auto p-1.5">
+            {matches.map((company) => (
+              <button
+                key={company.id}
+                type="button"
+                onClick={() => selectCompany(company)}
+                className={cn(
+                  "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition hover:bg-surface-2",
+                  company.id === value && "bg-surface-2",
+                )}
+                role="option"
+                aria-selected={company.id === value}
+              >
+                <CompanyLogo company={company} size={28} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-xs font-medium text-ink">
+                    {company.name}
+                  </span>
+                  <span className="block truncate font-mono text-[9px] text-faint">
+                    {company.domain ?? "No website"}
+                  </span>
+                </span>
+                {company.id === value ? (
+                  <Check size={13} className="text-blue" />
                 ) : null}
-              </div>
-              {!exactMatch && query.trim() ? (
-                <button
-                  type="button"
-                  onClick={() => setAdding(true)}
-                  className="flex w-full items-center gap-2 border-t border-line px-3 py-2.5 text-left text-xs font-medium text-blue transition hover:bg-blue-soft/40"
-                >
-                  <Plus size={14} />
-                  Add “{query.trim()}” as a company
-                </button>
-              ) : null}
-            </>
-          )}
+              </button>
+            ))}
+            {matches.length === 0 ? (
+              <p className="px-2.5 py-3 text-xs text-muted">
+                No company matches “{query}”.
+              </p>
+            ) : null}
+          </div>
+          {!exactMatch && query.trim() ? (
+            <button
+              type="button"
+              onClick={() => void addCompany()}
+              disabled={adding}
+              className="flex w-full items-center gap-2 border-t border-line px-3 py-2.5 text-left text-xs font-medium text-blue transition hover:bg-blue-soft/40 disabled:opacity-60"
+            >
+              <Plus size={14} />
+              {adding ? "Adding company…" : `Add “${query.trim()}”`}
+            </button>
+          ) : null}
         </div>
       ) : null}
     </div>
