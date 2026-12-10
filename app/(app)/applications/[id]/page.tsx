@@ -158,6 +158,15 @@ export default function ApplicationDetailPage() {
     }
   }
 
+  async function markPlaced() {
+    try {
+      await setStatus(applicationId, "offer");
+      toast.success("Marked as placed.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not mark as placed.");
+    }
+  }
+
   return (
     <div className="animate-fade">
       <Link
@@ -200,10 +209,19 @@ export default function ApplicationDetailPage() {
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <Button variant="secondary" onClick={() => setEditOpen(true)}>
             <Pencil size={14} /> Edit details
           </Button>
+          {application.status === "active" && !displayStatus.failed ? (
+            <Button
+              variant="secondary"
+              className="border-emerald/25 text-emerald hover:bg-emerald-soft/40"
+              onClick={() => void markPlaced()}
+            >
+              <CheckCircle2 size={14} /> Mark as placed
+            </Button>
+          ) : null}
           {notShortlisted ? null : (
             <Button
               variant="primary"
