@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -45,12 +45,16 @@ export default function ApplicationsPage() {
   const [source, setSource] = useState("all");
   const [sort, setSort] = useState<SortKey>("applied");
   const SCROLL_KEY = "offerly.applications.scroll";
+  const navigatingAway = useRef(false);
+  const restoring = useRef(false);
 
   useEffect(() => {
     let frame = 0;
     const saveScroll = () => {
+      if (navigatingAway.current || restoring.current) return;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        if (navigatingAway.current || restoring.current) return;
         sessionStorage.setItem(SCROLL_KEY, String(window.scrollY));
       });
     };
@@ -67,11 +71,18 @@ export default function ApplicationsPage() {
     if (!saved) return;
     const top = Number(saved);
     if (!Number.isFinite(top)) return;
+    restoring.current = true;
     const timer = window.setTimeout(() => {
       window.scrollTo({ top, left: 0, behavior: "instant" });
-      sessionStorage.removeItem(SCROLL_KEY);
-    }, 0);
-    return () => window.clearTimeout(timer);
+      requestAnimationFrame(() => {
+        sessionStorage.removeItem(SCROLL_KEY);
+        restoring.current = false;
+      });
+    }, 50);
+    return () => {
+      window.clearTimeout(timer);
+      restoring.current = false;
+    };
   }, [hydrated, applications.length]);
 
   const scoped = useMemo(
@@ -114,6 +125,11 @@ export default function ApplicationsPage() {
       return b.updated_at.localeCompare(a.updated_at);
     });
   }, [query, scoped, sort, source, status]);
+
+  function rememberScroll() {
+    navigatingAway.current = true;
+    sessionStorage.setItem(SCROLL_KEY, String(window.scrollY));
+  }
 
   return (
     <div className="animate-fade">
@@ -238,6 +254,12 @@ export default function ApplicationsPage() {
                 <Link
                   key={application.id}
                   href={`/applications/${application.id}`}
+                  onClick={(event) => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                      return;
+                    }
+                    rememberScroll();
+                  }}
                   className="group block px-5 py-5 transition hover:bg-surface-2/60 sm:px-6 lg:grid lg:grid-cols-[minmax(250px,1.5fr)_minmax(160px,1fr)_140px_125px_190px_28px] lg:items-center lg:gap-4"
                 >
                   <div className="flex min-w-0 items-center gap-3">
