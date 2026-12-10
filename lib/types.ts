@@ -109,9 +109,13 @@ export type ApplicationCreateInput = {
   package?: string | null;
   notes?: string | null;
   shortlist_result?: ShortlistResult;
+  status?: ApplicationStatus;
 };
 
-export type ApplicationUpdateInput = Omit<ApplicationCreateInput, "category" | "shortlist_result">;
+export type ApplicationUpdateInput = Omit<
+  ApplicationCreateInput,
+  "category" | "shortlist_result" | "status"
+>;
 
 export type CompanyCreateInput = {
   name: string;

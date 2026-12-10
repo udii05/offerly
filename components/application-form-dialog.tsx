@@ -55,6 +55,7 @@ export function ApplicationFormDialog({
   const [workMode, setWorkMode] = useState("Onsite");
   const [notes, setNotes] = useState("");
   const [shortlistResult, setShortlistResult] = useState<ShortlistResult>("awaiting");
+  const [outcome, setOutcome] = useState<"active" | "offer">("active");
   const [saving, setSaving] = useState(false);
 
   const isEditing = Boolean(initial);
@@ -85,6 +86,7 @@ export function ApplicationFormDialog({
             ? "not_shortlisted"
             : "awaiting",
       );
+      setOutcome(initial.status === "offer" || initial.status === "offer_accepted" ? "offer" : "active");
     } else {
       setCategory("on_campus");
       setCompanyId(null);
@@ -98,6 +100,7 @@ export function ApplicationFormDialog({
       setWorkMode("Onsite");
       setNotes("");
       setShortlistResult("awaiting");
+      setOutcome("active");
     }
   }, [open, initial]);
 
@@ -154,6 +157,7 @@ export function ApplicationFormDialog({
           work_mode: workMode || null,
           notes: notes || null,
           shortlist_result: category === "on_campus" ? shortlistResult : undefined,
+          status: outcome,
         });
         toast.success("Application added.");
         onSaved?.(id);
@@ -306,7 +310,10 @@ export function ApplicationFormDialog({
             </p>
             <Segmented<ShortlistResult>
               value={shortlistResult}
-              onChange={setShortlistResult}
+              onChange={(value) => {
+                setShortlistResult(value);
+                if (value === "not_shortlisted") setOutcome("active");
+              }}
               options={[
                 { value: "awaiting", label: "Awaiting" },
                 { value: "shortlisted", label: "Shortlisted", dot: "var(--emerald)" },
@@ -317,6 +324,22 @@ export function ApplicationFormDialog({
               If you are not shortlisted, the pipeline closes at the first gate.
               You can change this later from the application.
             </p>
+          </div>
+        ) : null}
+
+        {!isEditing && shortlistResult !== "not_shortlisted" ? (
+          <div>
+            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-muted">
+              Got the offer?
+            </p>
+            <Segmented<"active" | "offer">
+              value={outcome}
+              onChange={setOutcome}
+              options={[
+                { value: "active", label: "Not yet" },
+                { value: "offer", label: "Offer received", dot: "var(--emerald)" },
+              ]}
+            />
           </div>
         ) : null}
 

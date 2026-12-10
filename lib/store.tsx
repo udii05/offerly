@@ -373,6 +373,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
             applied_on: input.applied_on,
             package: input.package ?? null,
             notes: input.notes ?? null,
+            status: input.status ?? "active",
           })
           .select("id")
           .single();
@@ -419,7 +420,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
       const now = new Date().toISOString();
       const applicationId = uid("app-");
-      let status: ApplicationStatus = "active";
+      let status: ApplicationStatus = input.status ?? "active";
       const rounds: Round[] = [];
 
       if (isOnCampus) {
