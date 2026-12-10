@@ -42,7 +42,13 @@ export function ApplicationFormDialog({
   initial?: ApplicationWithRounds | null;
   onSaved?: (id: string) => void;
 }) {
-  const { companies, createApplication, updateApplication, createCompany } = useData();
+  const {
+    companies,
+    createApplication,
+    updateApplication,
+    createCompany,
+    setShortlistOutcome,
+  } = useData();
   const [category, setCategory] = useState<Category>("on_campus");
   const [companyId, setCompanyId] = useState<string | null>(null);
   const [roleTitle, setRoleTitle] = useState("");
@@ -141,6 +147,20 @@ export function ApplicationFormDialog({
           work_mode: workMode || null,
           notes: notes || null,
         });
+        if (category === "on_campus") {
+          const current =
+            initial.rounds.find((round) => round.type === "shortlisting")?.outcome ??
+            "pending";
+          const next =
+            shortlistResult === "shortlisted"
+              ? "passed"
+              : shortlistResult === "not_shortlisted"
+                ? "failed"
+                : "pending";
+          if (next !== current) {
+            await setShortlistOutcome(initial.id, next);
+          }
+        }
         toast.success("Application updated.");
         onSaved?.(initial.id);
       } else {
@@ -304,7 +324,7 @@ export function ApplicationFormDialog({
           />
         </Field>
 
-        {category === "on_campus" && !isEditing ? (
+        {category === "on_campus" ? (
           <div>
             <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.09em] text-muted">
               Shortlist result
@@ -323,7 +343,7 @@ export function ApplicationFormDialog({
             />
             <p className="mt-1.5 text-[11px] leading-relaxed text-faint">
               If you are not shortlisted, the pipeline closes at the first gate.
-              You can change this later from the application.
+              You can change this here or from the application.
             </p>
           </div>
         ) : null}
