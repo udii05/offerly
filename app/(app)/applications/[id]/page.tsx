@@ -237,10 +237,6 @@ export default function ApplicationDetailPage() {
                       </Badge>
                     ) : null}
                   </div>
-                  <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-muted">
-                    The first hard stop. If you are not shortlisted, the on-campus
-                    pipeline closes here. Later rounds only open after a pass.
-                  </p>
                 </div>
                 {shortlist?.completed_at ? (
                   <p className="font-mono text-[11px] text-muted">
@@ -289,9 +285,6 @@ export default function ApplicationDetailPage() {
                   </h2>
                   <Badge tone="neutral">{application.rounds.length}</Badge>
                 </div>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted">
-                  Logged in order. Pending rounds with a date appear on the dashboard.
-                </p>
               </div>
               <Button
                 variant="secondary"

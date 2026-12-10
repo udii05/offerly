@@ -9,7 +9,7 @@ import {
   LogOut,
   Settings,
 } from "lucide-react";
-import { Avatar, Badge, Button } from "@/components/ui";
+import { Avatar, Button } from "@/components/ui";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Wordmark } from "@/components/logo";
 import { useData } from "@/lib/store";
@@ -30,22 +30,19 @@ function isActive(pathname: string, href: string) {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { currentUser, signOut, mode } = useData();
+  const { currentUser, signOut } = useData();
   const profile = currentUser?.profile;
 
   return (
-    <div className="min-h-screen">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[252px] flex-col border-r border-line bg-surface/70 backdrop-blur-xl lg:flex">
-        <div className="px-5 pb-5 pt-6">
+    <div className="min-h-screen bg-bg">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[252px] flex-col border-r border-line bg-surface lg:flex">
+        <div className="px-6 pb-8 pt-7">
           <Link href="/dashboard" aria-label="Offerly dashboard">
             <Wordmark />
           </Link>
         </div>
 
         <nav className="flex-1 px-3">
-          <p className="mb-2 px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
-            Workspace
-          </p>
           <div className="space-y-1">
             {NAV.map((item) => {
               const active = isActive(pathname, item.href);
@@ -67,65 +64,32 @@ export function AppShell({ children }: { children: ReactNode }) {
                     className={cn(active ? "text-bg" : "text-faint group-hover:text-muted")}
                   />
                   {item.label}
-                  {active ? (
-                    <span className="ml-auto h-1.5 w-1.5 rounded-full bg-current" />
-                  ) : null}
                 </Link>
               );
             })}
           </div>
         </nav>
 
-        <div className="p-3">
-          <div className="mb-3 rounded-2xl border border-line bg-surface-2/60 p-3">
-            <div className="flex items-center gap-2">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-40" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-sage" />
-              </span>
-              <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
-                {mode === "cloud" ? "Cloud sync" : "Local preview"}
-              </p>
-            </div>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
-              {mode === "cloud"
-                ? "Supabase connected. Each account only sees its own applications."
-                : "Stored in this browser. Add Supabase keys to switch to cloud sync."}
+        <div className="border-t border-line p-4">
+          <div className="flex items-center gap-3">
+            <Avatar
+              name={profile?.full_name ?? "Offerly"}
+              className="h-9 w-9 rounded-full"
+            />
+            <p className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink">
+              {profile?.full_name ?? "Loading"}
             </p>
-          </div>
-
-          <div className="rounded-2xl border border-line bg-surface p-2.5">
-            <div className="flex items-center gap-2">
-              <Avatar
-                name={profile?.full_name ?? "Offerly"}
-                className="h-8 w-8 rounded-full"
-              />
-              <div className="min-w-0 flex-1">
-                <p className="text-[12px] font-semibold leading-tight text-ink">
-                  {profile?.full_name ?? "Loading"}
-                </p>
-                <p className="mt-0.5 truncate text-[10px] text-faint">
-                  {profile?.branch ?? "—"} ·{" "}
-                  {profile?.role === "admin" ? "Admin" : "Member"}
-                </p>
-              </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8 shrink-0"
-                aria-label="Sign out"
-                title="Sign out"
-                onClick={() => void signOut()}
-              >
-                <LogOut size={14} />
-              </Button>
-            </div>
-            <div className="mt-2 flex items-center justify-between border-t border-line pt-1.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-faint">
-                Theme
-              </span>
-              <ThemeToggle />
-            </div>
+            <ThemeToggle className="border-0 bg-transparent" />
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-9 w-9 shrink-0"
+              aria-label="Sign out"
+              title="Sign out"
+              onClick={() => void signOut()}
+            >
+              <LogOut size={16} />
+            </Button>
           </div>
         </div>
       </aside>
@@ -136,7 +100,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Wordmark />
           </Link>
           <div className="flex items-center gap-1">
-            <ThemeToggle />
+            <ThemeToggle className="border-0 bg-transparent" />
             <Button
               variant="ghost"
               size="icon"
@@ -174,13 +138,5 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </main>
     </div>
-  );
-}
-
-export function PreviewBadge() {
-  return (
-    <Badge tone="blue" dot>
-      Preview data
-    </Badge>
   );
 }

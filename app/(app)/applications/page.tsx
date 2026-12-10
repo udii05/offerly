@@ -80,9 +80,7 @@ export default function ApplicationsPage() {
   return (
     <div className="animate-fade">
       <PageHeader
-        eyebrow="The full ledger"
         title="Applications"
-        description="Search, filter, and open any opportunity. The detail page is where the rounds live."
         actions={
           <Button variant="primary" size="lg" onClick={() => setAddOpen(true)}>
             <Plus size={15} />
@@ -100,9 +98,6 @@ export default function ApplicationsPage() {
               .length,
           }}
         />
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
-          {filtered.length} of {scoped.length} shown
-        </p>
       </div>
 
       <Card className="mb-5 p-4">

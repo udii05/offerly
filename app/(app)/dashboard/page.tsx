@@ -44,7 +44,7 @@ import {
   monthShort,
   dayOfMonth,
 } from "@/lib/format";
-import { applicationStage, hasReachedInterview, stageLabel } from "@/lib/stages";
+import { applicationStage } from "@/lib/stages";
 import { useData } from "@/lib/store";
 import { useCategory } from "@/components/category-provider";
 import type { AttentionItem, UpcomingRound } from "@/lib/types";
@@ -134,11 +134,6 @@ export default function DashboardPage() {
             {greetingForHour()}, {name}.
           </>
         }
-        description={
-          scoped.length === 0
-            ? "Your desk is clear. Add the first opportunity and the pipelines will start taking shape."
-            : "Here is the shape of your placement season so far — opportunities, rounds, and what needs a nudge."
-        }
         actions={
           <div className="flex flex-wrap items-center gap-3">
             <CategorySwitcher
@@ -162,25 +157,18 @@ export default function DashboardPage() {
         <StatCard
           label="Applications"
           value={metrics.applications}
-          hint={`${metrics.active} still in play`}
           icon={<BriefcaseBusiness size={16} />}
           tone="violet"
         />
         <StatCard
           label="Interview call rate"
           value={formatPercent(metrics.interviewRate)}
-          hint={`${scoped.filter((app) => hasReachedInterview(app.rounds)).length} reached an interview`}
           icon={<Activity size={16} />}
           tone="blue"
         />
         <StatCard
           label="Offers"
           value={metrics.offered}
-          hint={
-            metrics.offered > 0
-              ? `${metrics.accepted} accepted · ${metrics.declined} declined`
-              : "No offers yet — keep going"
-          }
           icon={<Trophy size={16} />}
           tone="emerald"
         />
@@ -189,54 +177,25 @@ export default function DashboardPage() {
           value={formatPercent(
             category === "off_campus" ? metrics.heardBackRate : metrics.shortlistRate,
           )}
-          hint={
-            category === "off_campus"
-              ? "Any response, including rejections"
-              : "On-campus, past the first gate"
-          }
           icon={<Target size={16} />}
           tone="sky"
         />
       </div>
 
-      <Card className="mt-6 overflow-hidden p-6 sm:p-8">
-        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="font-sans text-xl font-extrabold tracking-[-0.025em] text-ink sm:text-[22px]">
-                Placement flow
-              </h2>
-              <Badge tone="neutral">{scoped.length} applications</Badge>
-            </div>
-            <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-muted">
-              How far each opportunity has travelled. Hover a node for its definition.
-            </p>
-          </div>
-          <Link
-            href="/analytics"
-            className="inline-flex items-center gap-1 text-[12px] font-semibold text-blue transition hover:gap-2"
-          >
-            View full graph <ArrowRight size={13} />
-          </Link>
-        </div>
+      <Card className="mt-6 overflow-hidden p-6 sm:p-7">
+        <h2 className="mb-4 font-sans text-xl font-extrabold tracking-[-0.025em] text-ink">
+          Placement flow
+        </h2>
         <PlacementFlow lanes={flowLanes} variant="compact" />
       </Card>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         <Card className="p-6">
-          <div className="mb-4 flex items-center justify-between">
-            <div>
-              <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
-                Upcoming rounds
-              </h2>
-              <p className="mt-1 text-[12px] text-muted">The next few dates on the calendar.</p>
-            </div>
-            <CalendarDays size={18} className="text-faint" />
-          </div>
+          <h2 className="mb-4 font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
+            Upcoming rounds
+          </h2>
           {upcoming.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-line px-4 py-6 text-center text-[13px] leading-relaxed text-muted">
-              Nothing scheduled. Add a pending round with a date and it will appear here.
-            </p>
+            <p className="py-6 text-center text-[13px] text-muted">No rounds scheduled.</p>
           ) : (
             <div className="space-y-2">
               {upcoming.map(({ round, application }) => (
@@ -272,19 +231,13 @@ export default function DashboardPage() {
         </Card>
 
         <Card className="p-6">
-          <div className="mb-4 flex items-center justify-between">
-            <div>
-              <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
-                Needs attention
-              </h2>
-              <p className="mt-1 text-[12px] text-muted">Small nudges, not alarms.</p>
-            </div>
-            <AlertCircle size={18} className="text-faint" />
-          </div>
+          <h2 className="mb-4 font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
+            Needs attention
+          </h2>
           {attention.length === 0 ? (
-            <div className="flex items-center gap-2.5 rounded-xl border border-emerald/15 bg-emerald-soft/30 px-4 py-4 text-[13px] text-emerald">
+            <div className="flex items-center gap-2.5 py-6 text-[13px] text-emerald">
               <span className="h-2 w-2 rounded-full bg-emerald" />
-              All clear. Nothing is waiting on you.
+              You&apos;re all caught up.
             </div>
           ) : (
             <div className="space-y-2">
@@ -352,7 +305,7 @@ export default function DashboardPage() {
                 <Link
                   key={application.id}
                   href={`/applications/${application.id}`}
-                  className="group grid grid-cols-[1fr_auto] items-center gap-3 px-6 py-4 transition hover:bg-surface-2/60 sm:grid-cols-[minmax(240px,1.4fr)_minmax(150px,1fr)_auto_auto]"
+                  className="group grid grid-cols-[1fr_auto] items-center gap-3 px-6 py-4 transition hover:bg-surface-2/60 sm:grid-cols-[minmax(260px,1.4fr)_auto_auto]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <CompanyLogo company={application.company} size={38} />
@@ -365,20 +318,14 @@ export default function DashboardPage() {
                       </p>
                     </div>
                   </div>
-                  <div className="hidden min-w-0 sm:block">
-                    <p className="truncate text-[12.5px] text-muted">{application.source}</p>
-                    <p className="mt-0.5 font-mono text-[10px] text-faint">
-                      {formatDate(application.applied_on)} · {formatRelativeDays(application.applied_on)}
+                  <div className="hidden min-w-0 text-right sm:block">
+                    <p className="font-mono text-[10px] text-faint">
+                      {formatDate(application.applied_on)}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-muted">
+                      {formatRelativeDays(application.applied_on)}
                     </p>
                   </div>
-                  <Badge
-                    tone={
-                      application.category === "on_campus" ? "blue" : "violet"
-                    }
-                    className="hidden sm:inline-flex"
-                  >
-                    {stageLabel(stage)}
-                  </Badge>
                   <div className="flex items-center gap-2">
                     <StatusBadge status={application.status} />
                     <ChevronRight

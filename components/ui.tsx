@@ -352,22 +352,10 @@ export function EmptyState({
   );
 }
 
-const statTones: Record<BadgeTone, string> = {
-  neutral: "text-muted bg-surface-2",
-  emerald: "text-emerald bg-emerald-soft",
-  violet: "text-violet bg-violet-soft",
-  amber: "text-amber bg-amber-soft",
-  red: "text-red bg-red-soft",
-  blue: "text-blue bg-blue-soft",
-  sky: "text-sky bg-sky-soft",
-};
-
 export function StatCard({
   label,
   value,
-  hint,
   icon,
-  tone = "blue",
 }: {
   label: string;
   value: ReactNode;
@@ -382,21 +370,11 @@ export function StatCard({
           <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.05em] text-muted">
             {label}
           </p>
-          <p className="mt-2 font-display text-[42px] font-normal leading-none tracking-[-0.045em] text-ink">
+          <p className="mt-3 font-display text-[42px] font-normal leading-none tracking-[-0.045em] text-ink">
             {value}
           </p>
-          {hint ? <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{hint}</p> : null}
         </div>
-        {icon ? (
-          <span
-            className={cn(
-              "flex h-10 w-10 items-center justify-center rounded-full",
-              statTones[tone],
-            )}
-          >
-            {icon}
-          </span>
-        ) : null}
+        {icon ? <span className="mt-0.5 text-faint">{icon}</span> : null}
       </div>
     </Card>
   );

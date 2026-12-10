@@ -160,17 +160,8 @@ export default function AnalyticsPage() {
               <h2 className="font-sans text-[22px] font-extrabold tracking-[-0.025em] text-ink">
                 Placement flow
               </h2>
-              <Badge tone="neutral">{scoped.length} applications</Badge>
             </div>
-            <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-muted">
-              On-campus and off-campus, from applied to offer. Counts are cumulative reach, not a
-              strict funnel — an application rejected at the first gate stays in
-              Applied and Not offered. Hover any node for the exact definition.
-            </p>
           </div>
-          <Badge tone="blue" dot>
-            Live from your data
-          </Badge>
         </div>
         <PlacementFlow lanes={lanes} variant="full" />
       </Card>
@@ -185,9 +176,6 @@ export default function AnalyticsPage() {
                 </h2>
                 <InfoTip text="Passed rounds ÷ (passed + failed rounds) for each round type. Pending, cancelled, and not-attended rounds are excluded." />
               </div>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-                Which round types are actually going your way.
-              </p>
             </div>
             <BarChart3 size={16} className="text-faint" />
           </div>
@@ -203,9 +191,6 @@ export default function AnalyticsPage() {
                 </h2>
                 <InfoTip text="Bars are applications per ISO week. The line is the share of that week’s applications that reached at least one interview." />
               </div>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-                The last 12 weeks, with the weekly interview-rate cohort.
-              </p>
             </div>
             <TrendingUp size={16} className="text-faint" />
           </div>
@@ -223,9 +208,6 @@ export default function AnalyticsPage() {
                 </h2>
                 <InfoTip text="Off-campus applications grouped by platform. Heard back counts any response, including a rejection. Interview rate counts reached interviews ÷ applications." />
               </div>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-                Which platforms are worth your time.
-              </p>
             </div>
             <Layers size={16} className="text-faint" />
           </div>
@@ -289,9 +271,6 @@ export default function AnalyticsPage() {
               <h2 className="font-sans text-xl font-extrabold tracking-[-0.02em] text-ink">
                 Category comparison
               </h2>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-                On-campus vs off-campus, for your account only.
-              </p>
             </div>
             <InfoTip text="Each card uses the same definitions as the metric row, scoped to that category." />
           </div>

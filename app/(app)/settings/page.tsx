@@ -153,11 +153,7 @@ export default function SettingsPage() {
 
   return (
     <div className="animate-fade">
-      <PageHeader
-        eyebrow="Your corner"
-        title="Settings"
-        description="Profile and a few careful controls for your workspace."
-      />
+      <PageHeader title="Settings" />
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(320px,0.75fr)]">
         <div className="space-y-5">
@@ -170,13 +166,7 @@ export default function SettingsPage() {
                     Profile
                   </h2>
                 </div>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted">
-                  Used for the greeting and your workspace.
-                </p>
               </div>
-              <Badge tone="blue" dot>
-                Admin
-              </Badge>
             </div>
 
             <form onSubmit={saveProfile} className="space-y-5">
@@ -238,10 +228,6 @@ export default function SettingsPage() {
                   Appearance
                 </h2>
               </div>
-              <p className="mt-2 text-[13px] leading-relaxed text-muted">
-                Choose light or dark. The same switch is available throughout the
-                app.
-              </p>
             </div>
             <div className="grid grid-cols-2 gap-3">
               {[
@@ -272,13 +258,8 @@ export default function SettingsPage() {
                     >
                       <Icon size={16} />
                     </span>
-                    <span>
-                      <span className="block text-[13px] font-semibold text-ink">
-                        {option.label}
-                      </span>
-                      <span className="mt-0.5 block text-[11px] text-muted">
-                        {active ? "Current theme" : "Switch theme"}
-                      </span>
+                    <span className="text-[13px] font-semibold text-ink">
+                      {option.label}
                     </span>
                   </button>
                 );
@@ -294,18 +275,12 @@ export default function SettingsPage() {
                   Data
                 </h2>
               </div>
-              <p className="mt-2 text-[13px] leading-relaxed text-muted">
-                Export or manage the data stored in this browser.
-              </p>
             </div>
 
             <div className="space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line px-3.5 py-3">
                 <div>
                   <p className="text-[13px] font-semibold text-ink">Export CSV</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-muted">
-                    One row per application, with a rounds summary.
-                  </p>
                 </div>
                 <Button variant="secondary" size="sm" onClick={exportCsv}>
                   <FileDown size={13} /> Export
@@ -316,9 +291,6 @@ export default function SettingsPage() {
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line px-3.5 py-3">
                   <div>
                     <p className="text-[13px] font-semibold text-ink">Reload preview data</p>
-                    <p className="mt-1 text-[11px] leading-relaxed text-muted">
-                      Replaces this account’s applications with the sample set.
-                    </p>
                   </div>
                   <Button
                     variant="secondary"
@@ -328,26 +300,11 @@ export default function SettingsPage() {
                     <RotateCcw size={13} /> Reload
                   </Button>
                 </div>
-              ) : (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald/15 bg-emerald-soft/20 px-3.5 py-3">
-                  <div>
-                    <p className="text-[13px] font-semibold text-emerald">Cloud sync active</p>
-                    <p className="mt-1 text-[11px] leading-relaxed text-muted">
-                      Applications are stored in Supabase and available across your devices.
-                    </p>
-                  </div>
-                  <Badge tone="emerald" dot>
-                    Connected
-                  </Badge>
-                </div>
-              )}
+              ) : null}
 
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red/15 bg-red-soft/20 px-3.5 py-3">
                 <div>
                   <p className="text-[13px] font-semibold text-red">Clear my data</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-muted">
-                    Removes every application for this account. Companies stay.
-                  </p>
                 </div>
                 <Button
                   variant="danger"
@@ -376,18 +333,6 @@ export default function SettingsPage() {
                   {profile?.email}
                 </p>
               </div>
-              <div>
-                <p className="text-faint">Access</p>
-                <p className="mt-0.5 font-medium text-ink">
-                  Admin · only you can see this data
-                </p>
-              </div>
-              <div>
-                <p className="text-faint">Storage</p>
-                <p className="mt-0.5 font-medium text-ink">
-                  {mode === "cloud" ? "Supabase Postgres" : "Local browser preview"}
-                </p>
-              </div>
             </div>
             {mode === "cloud" ? (
               <Button
@@ -407,36 +352,6 @@ export default function SettingsPage() {
             </Button>
           </Card>
 
-          <Card className="p-6">
-            <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
-              {mode === "cloud" ? "About this workspace" : "About this preview"}
-            </h2>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
-              {mode === "cloud"
-                ? "This workspace is connected to Supabase Auth and Postgres. Row-level security keeps every account’s applications private, even when accounts share the same database."
-                : "This local preview stores its sample data in your browser. It is intentionally private and self-contained. Add Supabase environment variables to switch to cloud sync."}
-            </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              <Badge tone={mode === "cloud" ? "blue" : "neutral"}>
-                {mode === "cloud" ? "Supabase connected" : "Local preview"}
-              </Badge>
-              <Badge tone="neutral">Invite-only</Badge>
-              <Badge tone="neutral">RLS protected</Badge>
-              <Badge tone="neutral">No public signup</Badge>
-            </div>
-          </Card>
-
-          {mode === "local" ? (
-            <div className="rounded-2xl border border-dashed border-line-strong px-4 py-4 text-[11.5px] leading-relaxed text-muted">
-              Tip: reload the preview data if you want to see the full analytics graph
-              again after clearing.
-            </div>
-          ) : (
-              <div className="rounded-2xl border border-emerald/15 bg-emerald-soft/20 px-4 py-4 text-[11.5px] leading-relaxed text-emerald">
-              Cloud mode is active. Sign in from your devices, and each account
-              only ever sees its own applications.
-            </div>
-          )}
         </div>
       </div>
 
