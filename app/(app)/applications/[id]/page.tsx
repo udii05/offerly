@@ -171,6 +171,7 @@ export default function ApplicationDetailPage() {
     <div className="animate-fade">
       <Link
         href="/applications"
+        scroll={false}
         className="mb-5 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted transition hover:text-ink"
       >
         <ArrowLeft size={13} /> Back to applications
