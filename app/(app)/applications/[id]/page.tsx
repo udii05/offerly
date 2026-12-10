@@ -211,7 +211,13 @@ export default function ApplicationDetailPage() {
         </div>
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(320px,0.8fr)]">
+      <div
+        className={
+          notShortlisted
+            ? "grid gap-5"
+            : "grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(320px,0.8fr)]"
+        }
+      >
         <div className="space-y-4">
           {notShortlisted ? (
             <Card className="flex flex-wrap items-center justify-between gap-3 p-5">
@@ -391,9 +397,14 @@ export default function ApplicationDetailPage() {
             </Card>
           )}
 
-          <Card className="p-6">
-            <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
-              Snapshot
+          <div
+            className={
+              notShortlisted ? "grid gap-5 lg:grid-cols-2" : "space-y-4"
+            }
+          >
+            <Card className="p-6">
+              <h2 className="font-sans text-lg font-extrabold tracking-[-0.02em] text-ink">
+                Snapshot
             </h2>
             <div className="mt-3 space-y-3">
               <div className="flex items-center justify-between gap-3">
@@ -492,6 +503,7 @@ export default function ApplicationDetailPage() {
               </p>
             </div>
           </Card>
+          </div>
 
           <Button
             variant="danger"
