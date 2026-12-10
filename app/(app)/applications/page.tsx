@@ -201,20 +201,9 @@ export default function ApplicationsPage() {
                   <div className="flex min-w-0 items-center gap-3">
                     <CompanyLogo company={application.company} size={40} />
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <p className="truncate text-[15px] font-semibold text-ink">
-                          {application.company.name}
-                        </p>
-                        <span
-                          className="h-1.5 w-1.5 shrink-0 rounded-full"
-                          style={{
-                            background:
-                              application.category === "on_campus"
-                                ? "var(--blue)"
-                                : "var(--violet)",
-                          }}
-                        />
-                      </div>
+                      <p className="truncate text-[15px] font-semibold text-ink">
+                        {application.company.name}
+                      </p>
                       <p className="mt-0.5 truncate text-[12px] text-muted">
                         {application.role_title}
                         {application.location ? ` · ${application.location}` : ""}
