@@ -159,6 +159,22 @@ export function failedRoundLabel(round: Pick<Round, "type">) {
   }
 }
 
+export function notAttendedLabel(round: Pick<Round, "type">) {
+  switch (round.type) {
+    case "online_assessment":
+      return "OA not attended";
+    case "screening_call":
+    case "technical_interview":
+    case "hr_interview":
+    case "managerial_interview":
+      return "Interview not attended";
+    case "group_discussion":
+      return "GD not attended";
+    default:
+      return "Round not attended";
+  }
+}
+
 export function applicationDisplayStatus(
   application: Pick<Application, "status">,
   rounds: Round[],
@@ -176,12 +192,23 @@ export function applicationDisplayStatus(
     return { label: "Offer declined", tone: "neutral", failed: false };
   }
 
-  const failed = rounds
-    .filter((round) => round.type !== "shortlisting" && round.outcome === "failed")
+  const stopped = rounds
+    .filter(
+      (round) =>
+        round.type !== "shortlisting" &&
+        (round.outcome === "failed" || round.outcome === "not_attended"),
+    )
     .sort((a, b) => a.sequence - b.sequence)[0];
 
-  if (failed) {
-    return { label: failedRoundLabel(failed), tone: "red", failed: true };
+  if (stopped) {
+    return {
+      label:
+        stopped.outcome === "not_attended"
+          ? notAttendedLabel(stopped)
+          : failedRoundLabel(stopped),
+      tone: "red",
+      failed: true,
+    };
   }
 
   if (application.status === "rejected") {
@@ -213,13 +240,19 @@ export function canAddRounds(
   ) {
     return { ok: false, reason: "Pass the shortlist before adding rounds." };
   }
-  const failed = rounds.find(
-    (round) => round.type !== "shortlisting" && round.outcome === "failed",
+  const stopped = rounds.find(
+    (round) =>
+      round.type !== "shortlisting" &&
+      (round.outcome === "failed" || round.outcome === "not_attended"),
   );
-  if (failed) {
+  if (stopped) {
     return {
       ok: false,
-      reason: `${failedRoundLabel(failed)} — no further rounds can be added.`,
+      reason: `${
+        stopped.outcome === "not_attended"
+          ? notAttendedLabel(stopped)
+          : failedRoundLabel(stopped)
+      } — no further rounds can be added.`,
     };
   }
   return { ok: true };

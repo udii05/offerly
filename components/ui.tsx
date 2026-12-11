@@ -356,15 +356,24 @@ export function StatCard({
   label,
   value,
   icon,
+  onClick,
+  ariaLabel,
 }: {
   label: string;
   value: ReactNode;
   hint?: string;
   icon?: ReactNode;
   tone?: BadgeTone;
+  onClick?: () => void;
+  ariaLabel?: string;
 }) {
-  return (
-    <Card className="p-5 sm:p-6">
+  const card = (
+    <Card
+      className={cn(
+        "p-5 sm:p-6",
+        onClick && "cursor-pointer transition hover:border-line-strong",
+      )}
+    >
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-sans text-[12px] font-semibold uppercase tracking-[0.05em] text-muted">
@@ -377,6 +386,26 @@ export function StatCard({
         {icon ? <span className="mt-0.5 text-faint">{icon}</span> : null}
       </div>
     </Card>
+  );
+
+  if (!onClick) return card;
+
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      aria-label={ariaLabel ?? label}
+      onClick={onClick}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onClick();
+        }
+      }}
+      className="rounded-[18px] outline-none focus-visible:ring-2 focus-visible:ring-sage/40"
+    >
+      {card}
+    </div>
   );
 }
 

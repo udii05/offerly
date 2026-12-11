@@ -110,8 +110,10 @@ export default function ApplicationDetailPage() {
   const gate = canAddRounds(application, application.rounds);
   const displayStatus = applicationDisplayStatus(application, application.rounds);
   const notShortlisted = application.status === "not_shortlisted";
-  const hasFailedRound = application.rounds.some(
-    (round) => round.type !== "shortlisting" && round.outcome === "failed",
+  const hasStoppedRound = application.rounds.some(
+    (round) =>
+      round.type !== "shortlisting" &&
+      (round.outcome === "failed" || round.outcome === "not_attended"),
   );
   const shortlist = application.rounds.find((round) => round.type === "shortlisting");
   const shortlistValue =

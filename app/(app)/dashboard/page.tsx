@@ -25,6 +25,7 @@ import {
   Button,
   Card,
   EmptyState,
+  Modal,
   PageHeader,
   StatCard,
 } from "@/components/ui";
@@ -36,12 +37,14 @@ import {
 import {
   formatDate,
   formatDateTime,
+  formatInrPackage,
   formatPercent,
   formatRelativeDays,
   greetingForHour,
   longDateToday,
   monthShort,
   dayOfMonth,
+  parsePackageForSort,
 } from "@/lib/format";
 import { applicationDisplayStatus } from "@/lib/stages";
 import { useData } from "@/lib/store";
@@ -53,6 +56,7 @@ export default function DashboardPage() {
   const { applications, currentUser } = useData();
   const { category } = useCategory();
   const [addOpen, setAddOpen] = useState(false);
+  const [offersOpen, setOffersOpen] = useState(false);
   const [now] = useState(() => Date.now());
 
   const scoped = useMemo(
@@ -69,6 +73,25 @@ export default function DashboardPage() {
       ? lanes
       : lanes.filter((lane) => lane.category === category);
   }, [applications, category]);
+
+  const offers = useMemo(
+    () =>
+      scoped.filter(
+        (application) =>
+          application.status === "offer" ||
+          application.status === "offer_accepted",
+      ),
+    [scoped],
+  );
+  const sortedOffers = useMemo(
+    () =>
+      [...offers].sort(
+        (a, b) =>
+          parsePackageForSort(b.package) - parsePackageForSort(a.package) ||
+          a.company.name.localeCompare(b.company.name),
+      ),
+    [offers],
+  );
 
   const recent = useMemo(() => scoped.slice(0, 5), [scoped]);
 
@@ -167,9 +190,11 @@ export default function DashboardPage() {
         />
         <StatCard
           label="Offers"
-          value={metrics.offered}
+          value={offers.length}
           icon={<Trophy size={16} />}
           tone="emerald"
+          onClick={() => setOffersOpen(true)}
+          ariaLabel="View offers in hand"
         />
         <StatCard
           label={category === "off_campus" ? "Heard back" : "Shortlist rate"}
@@ -344,6 +369,65 @@ export default function DashboardPage() {
         )}
       </Card>
 
+      <Modal
+        open={offersOpen}
+        onClose={() => setOffersOpen(false)}
+        title="Offers in hand"
+        description={
+          sortedOffers.length > 0 ? "Sorted by package, highest first." : undefined
+        }
+        size="lg"
+        footer={
+          <Button variant="secondary" onClick={() => setOffersOpen(false)}>
+            Close
+          </Button>
+        }
+      >
+        {sortedOffers.length === 0 ? (
+          <p className="py-8 text-center text-[13px] text-muted">
+            No offers in hand yet.
+          </p>
+        ) : (
+          <div className="overflow-hidden rounded-2xl border border-line">
+            {sortedOffers.map((application) => {
+              const displayStatus = applicationDisplayStatus(
+                application,
+                application.rounds,
+              );
+              return (
+                <Link
+                  key={application.id}
+                  href={`/applications/${application.id}`}
+                  onClick={() => setOffersOpen(false)}
+                  className="group flex items-center gap-3 border-b border-line px-4 py-4 last:border-b-0 transition hover:bg-surface-2"
+                >
+                  <CompanyLogo company={application.company} size={40} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[14px] font-semibold text-ink">
+                      {application.company.name}
+                    </span>
+                    <span className="mt-0.5 block truncate text-[12px] text-muted">
+                      {application.role_title}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-right">
+                    <span className="block text-[14px] font-semibold text-ink">
+                      {formatInrPackage(application.package) || "No package"}
+                    </span>
+                    <Badge tone={displayStatus.tone} dot className="mt-1">
+                      {displayStatus.label}
+                    </Badge>
+                  </span>
+                  <ChevronRight
+                    size={16}
+                    className="shrink-0 text-faint transition group-hover:translate-x-0.5 group-hover:text-muted"
+                  />
+                </Link>
+              );
+            })}
+          </div>
+        )}
+      </Modal>
       <ApplicationFormDialog
         open={addOpen}
         onClose={() => setAddOpen(false)}

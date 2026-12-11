@@ -54,6 +54,28 @@ export function formatInrPackage(value: string | null | undefined) {
   if (!amount) return "";
   return `₹${amount}`;
 }
+export function parsePackageForSort(value: string | null | undefined) {
+  if (!value) return 0;
+  const text = value.toLowerCase().replace(/₹/g, "").replace(/,/g, "").replace(/\s+/g, " ").trim();
+  const match = text.match(/(\d+(?:\.\d+)?)/);
+  if (!match) return 0;
+
+  let amount = Number(match[1]);
+  if (!Number.isFinite(amount)) return 0;
+
+  if (/\bcrore\b|\bcr\b/.test(text)) amount *= 10_000_000;
+  else if (/\blpa\b|\blakh\b|\blakhs\b|\blac\b|\blacs\b/.test(text)) amount *= 100_000;
+  else if (/\d\s*k\b|\bthousand\b/.test(text)) amount *= 1_000;
+
+  if (
+    /\bmonth\b|\bmonthly\b|\bpm\b|\bstipend\b/.test(text) &&
+    !/\blpa\b|\blakh\b|\blakhs\b|\blac\b|\blacs\b|\bcrore\b|\bcr\b/.test(text)
+  ) {
+    amount *= 12;
+  }
+
+  return amount;
+}
 export function formatPercent(value: number | null | undefined) {
   if (value === null || value === undefined || Number.isNaN(value)) return "—";
   return `${Math.round(value * 100)}%`;
